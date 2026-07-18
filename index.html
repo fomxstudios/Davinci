@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOM Studios | DaVinci Mastery</title>
+<style>
+:root{
+  --bg:#f1f0ec; --bg-pill:#fafaf9; --bg-dark:#2a2b2c; --ink:#2a2b2c; --ink-soft:#6f6f6d;
+  --ink-on-dark:#f1f0ec; --line:#dcdad3; --accent:#02367B; --accent-hover:#022a5f;
+  --accent-on-dark:#5B9AE0; --ok:#1f7a4d;
+  --radius-pill:999px; --radius-card:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:80px;}
+.wrap{max-width:900px;margin:0 auto;padding:0 clamp(16px,4vw,40px);}
+
+/* ---------- header ---------- */
+header{padding:34px 0 18px;}
+.brand{font-weight:800;font-size:13px;letter-spacing:.08em;color:var(--ink-soft);text-transform:uppercase;}
+h1{font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:-.02em;margin:6px 0 4px;}
+.sub{color:var(--ink-soft);font-size:15px;max-width:560px;}
+.overall{margin-top:18px;background:var(--bg-pill);border:1px solid var(--line);border-radius:var(--radius-card);padding:16px 20px;}
+.overall .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+.overall .pct{font-weight:800;font-size:22px;color:var(--accent);}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;}
+.bar i{display:block;height:100%;width:0%;background:var(--accent);border-radius:999px;transition:width .5s ease;}
+
+/* ---------- tab nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:linear-gradient(var(--bg) 75%,transparent);padding:12px 0 10px;}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex:0 0 auto;background:var(--bg-pill);border:1px solid var(--line);border-radius:var(--radius-pill);padding:9px 16px;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;transition:.18s;white-space:nowrap;}
+.tab:hover{border-color:var(--accent);}
+.tab.active{background:var(--accent);border-color:var(--accent);color:var(--ink-on-dark);}
+.tab .mini{font-weight:600;font-size:11px;opacity:.65;margin-left:5px;}
+
+/* ---------- panels ---------- */
+.panel{display:none;padding-top:14px;}
+.panel.active{display:block;animation:fade .25s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel-head{margin:8px 0 18px;}
+.panel-head h2{font-size:24px;font-weight:800;letter-spacing:-.01em;}
+.panel-head p{color:var(--ink-soft);font-size:14.5px;max-width:640px;margin-top:4px;}
+
+/* ---------- lesson cards ---------- */
+.lesson{background:var(--bg-pill);border:1px solid var(--line);border-radius:var(--radius-card);padding:20px 22px;margin-bottom:14px;transition:border-color .2s;}
+.lesson.done-card{border-color:var(--accent);}
+.lesson h3{font-size:16.5px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.lesson h3 .num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--bg-dark);color:var(--ink-on-dark);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;}
+.lesson.done-card h3 .num{background:var(--accent);}
+.tagz{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:rgba(2,54,123,.08);border-radius:999px;padding:2px 9px;}
+.tagz.notes{color:#7a4d02;background:rgba(122,77,2,.1);}
+.lesson ol,.lesson ul{margin:12px 0 0 0;padding-left:22px;}
+.lesson li{margin-bottom:7px;font-size:14.5px;}
+.lesson li::marker{color:var(--accent);font-weight:700;}
+.why{margin-top:12px;background:var(--bg);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:10px 14px;font-size:13.5px;color:var(--ink-soft);}
+.why b{color:var(--ink);}
+kbd{font-family:inherit;background:var(--bg-dark);color:var(--ink-on-dark);border-radius:6px;padding:1.5px 7px;font-size:12.5px;font-weight:700;white-space:nowrap;}
+.loc{font-weight:700;color:var(--accent);}
+.done{display:flex;align-items:center;gap:9px;margin-top:14px;cursor:pointer;user-select:none;width:fit-content;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-pill);padding:8px 16px;font-size:13.5px;font-weight:700;transition:.18s;}
+.done:hover{border-color:var(--accent);}
+.done input{display:none;}
+.done .box{width:18px;height:18px;border-radius:6px;border:2px solid var(--ink-soft);display:inline-flex;align-items:center;justify-content:center;transition:.18s;flex:0 0 auto;}
+.done .box svg{width:11px;height:11px;stroke:#fff;stroke-width:3.5;fill:none;opacity:0;}
+.done input:checked ~ .box{background:var(--accent);border-color:var(--accent);}
+.done input:checked ~ .box svg{opacity:1;}
+.done input:checked ~ .txt{color:var(--accent);}
+
+/* ---------- dashboard node graph (signature) ---------- */
+.nodegraph{background:var(--bg-dark);border-radius:var(--radius-card);padding:26px 20px 20px;margin-bottom:16px;overflow-x:auto;}
+.ng-title{color:var(--ink-on-dark);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-bottom:18px;}
+.ng-row{display:flex;align-items:center;min-width:640px;}
+.ng-node{flex:0 0 auto;text-align:center;cursor:pointer;}
+.ng-ring{width:58px;height:58px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;position:relative;background:conic-gradient(var(--accent-on-dark) 0%, #45464a 0);transition:.4s;}
+.ng-ring::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg-dark);}
+.ng-ring span{position:relative;z-index:1;color:var(--ink-on-dark);font-size:12px;font-weight:800;}
+.ng-label{color:var(--ink-on-dark);font-size:11px;font-weight:700;margin-top:8px;opacity:.85;}
+.ng-link{flex:1 1 auto;height:2px;background:#45464a;min-width:14px;position:relative;}
+.ng-link::before,.ng-link::after{content:"";position:absolute;top:-2px;width:6px;height:6px;border-radius:50%;background:#5a5b5f;}
+.ng-link::before{left:-1px;}.ng-link::after{right:-1px;}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+.dash-card{background:var(--bg-pill);border:1px solid var(--line);border-radius:var(--radius-card);padding:18px 20px;}
+.dash-card h4{font-size:14px;font-weight:800;}
+.dash-card p{font-size:13px;color:var(--ink-soft);margin:4px 0 10px;}
+.dash-card .go{display:inline-block;font-size:12.5px;font-weight:800;color:var(--accent);cursor:pointer;}
+
+/* ---------- tables ---------- */
+.tbl-wrap{background:var(--bg-pill);border:1px solid var(--line);border-radius:var(--radius-card);overflow-x:auto;margin-bottom:16px;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+th{text-align:left;background:var(--bg-dark);color:var(--ink-on-dark);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:10px 14px;}
+td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top;}
+td:first-child{font-weight:700;}
+.sec-row td{background:var(--bg);font-weight:800;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);}
+.search{width:100%;background:var(--bg-pill);border:1px solid var(--line);border-radius:var(--radius-pill);padding:12px 20px;font-size:15px;font-family:inherit;margin-bottom:14px;outline:none;transition:.18s;color:var(--ink);}
+.search:focus{border-color:var(--accent);}
+
+/* ---------- settings vault ---------- */
+.recipe{background:var(--bg-dark);color:var(--ink-on-dark);border-radius:var(--radius-card);padding:20px 22px;margin:14px 0;font-size:14px;}
+.recipe h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-on-dark);margin-bottom:10px;}
+.recipe .kv{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #3a3b3d;}
+.recipe .kv:last-child{border-bottom:none;}
+.recipe .kv b{font-weight:700;color:var(--accent-on-dark);text-align:right;}
+
+/* ---------- glossary ---------- */
+.gloss{background:var(--bg-pill);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px;}
+.gloss b{color:var(--accent);}
+.gloss p{font-size:13.5px;color:var(--ink-soft);margin-top:2px;}
+
+@media (max-width:640px){
+  .lesson{padding:16px 16px;}
+  .recipe .kv{flex-direction:column;gap:2px;}
+  .recipe .kv b{text-align:left;}
+  h1{font-size:32px;}
+  .lesson li{font-size:14px;}
+  td,th{padding:9px 10px;}
+  kbd{font-size:11.5px;padding:1px 5px;}
+  .done{width:100%;justify-content:flex-start;}
+}
+@media (min-width:1100px){
+  .wrap{max-width:1060px;}
+  .dash-grid{grid-template-columns:repeat(2,1fr);}
+  .panel-head h2{font-size:28px;}
+  .lesson{padding:24px 28px;}
+}
+button,.done,.go{-webkit-tap-highlight-color:transparent;}
+.tab,.done{touch-action:manipulation;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">FOM Studios · Learning Hub</div>
+  <h1>DaVinci Mastery</h1>
+  <p class="sub">Your personal course for DaVinci Resolve (free) on MacBook — built around your notes, your DJI Osmo Pocket 3 and your Canon R50.</p>
+  <div class="overall">
+    <div class="row"><b>Overall progress</b><span class="pct" id="overallPct">0%</span></div>
+    <div class="bar"><i id="overallBar"></i></div>
+  </div>
+</header>
+
+<nav><div class="tabs" id="tabs">
+  <button class="tab active" data-panel="dash">Dashboard</button>
+  <button class="tab" data-panel="start">Start<span class="mini" id="m-start"></span></button>
+  <button class="tab" data-panel="edit">Edit<span class="mini" id="m-edit"></span></button>
+  <button class="tab" data-panel="color">Color<span class="mini" id="m-color"></span></button>
+  <button class="tab" data-panel="mask">Masking<span class="mini" id="m-mask"></span></button>
+  <button class="tab" data-panel="fusion">Fusion<span class="mini" id="m-fusion"></span></button>
+  <button class="tab" data-panel="audio">Audio<span class="mini" id="m-audio"></span></button>
+  <button class="tab" data-panel="deliver">Deliver<span class="mini" id="m-deliver"></span></button>
+  <button class="tab" data-panel="shortcuts">Shortcuts</button>
+  <button class="tab" data-panel="settings">Settings Vault</button>
+  <button class="tab" data-panel="glossary">Glossary</button>
+</div></nav>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="panel active" id="dash">
+  <div class="nodegraph">
+    <div class="ng-title">Your learning node tree — tap a node to jump in</div>
+    <div class="ng-row" id="ngRow"></div>
+  </div>
+  <div class="dash-grid">
+    <div class="dash-card"><h4>🎬 The path</h4><p>Work left to right, like a node tree: Start → Edit → Color → Masking → Fusion → Audio → Deliver. Tick "Mark as learned" on each lesson and your progress saves automatically.</p></div>
+    <div class="dash-card"><h4>📷 Your cameras</h4><p>DJI Osmo Pocket 3 (D-Log M) and Canon R50 (standard Rec.709). Exact Resolve settings for both live in the Settings Vault.</p><span class="go" data-jump="settings">Open Settings Vault →</span></div>
+    <div class="dash-card"><h4>🎯 Your Magic Mask alternative</h4><p>The Masking module teaches Power Windows + Tracker + Qualifier — the pro technique that existed long before Magic Mask, fully free.</p><span class="go" data-jump="mask">Go to Masking →</span></div>
+    <div class="dash-card"><h4>⌨️ Muscle memory</h4><p>All Mac shortcuts in one searchable table. Learn 3 per editing session — don't cram.</p><span class="go" data-jump="shortcuts">Open Shortcuts →</span></div>
+  </div>
+</section>
+
+<!-- ================= START ================= -->
+<section class="panel" id="start">
+  <div class="panel-head"><h2>Getting Started</h2><p>One-time setup so everything you see in Resolve matches what your viewers see. Do these in order before your first project.</p></div>
+
+  <div class="lesson"><h3><span class="num">1</span>Know the 7 pages</h3>
+    <ol>
+      <li>Look at the <span class="loc">bottom bar of the screen</span> — 7 icons, left to right:</li>
+      <li><b>Media</b> (folder icon) — import & organise footage.</li>
+      <li><b>Cut</b> (scissors) — fast rough-cutting. Optional; most editors skip it.</li>
+      <li><b>Edit</b> (film strip) — your main timeline. You'll live here.</li>
+      <li><b>Fusion</b> (magic wand) — motion graphics & VFX, node-based.</li>
+      <li><b>Color</b> (color wheel) — grading. Your second home.</li>
+      <li><b>Fairlight</b> (music note) — audio mixing.</li>
+      <li><b>Deliver</b> (rocket) — exporting.</li>
+    </ol>
+    <div class="why"><b>Why it matters:</b> each page is a full app on its own. Knowing what lives where means you never hunt for a feature again.</div>
+    <label class="done"><input type="checkbox" data-id="start-1"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">2</span>Mac preferences (do once) <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>Menu bar: <span class="loc">DaVinci Resolve → Preferences</span> (or <kbd>⌘ ,</kbd>).</li>
+      <li>Top of the window: click the <b>System</b> tab, then <b>General</b> in the left sidebar.</li>
+      <li>Tick <b>"Use Mac display color profiles for viewers"</b> — this is the "use mac display" setting from your notes. It makes Resolve's viewer colors match QuickTime/your exports.</li>
+      <li>Still in System: open <b>Decode Options</b> and make sure hardware decoding (H.264/HEVC) is ticked — your Pocket 3 files are HEVC and this keeps playback smooth.</li>
+      <li>Click <b>Save</b>, then restart Resolve.</li>
+    </ol>
+    <div class="why"><b>Why it matters:</b> without this, your grade looks great in Resolve and washed-out in QuickTime. This single checkbox fixes the classic "my export looks different" Mac problem — together with Rec.709-A in the next lesson.</div>
+    <label class="done"><input type="checkbox" data-id="start-2"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">3</span>Project color management (Rec.709-A) <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>Click the <span class="loc">gear icon ⚙ in the bottom-right corner</span> to open Project Settings.</li>
+      <li>Left sidebar: <b>Color Management</b>.</li>
+      <li><b>Color science:</b> DaVinci YRGB (the default — leave it).</li>
+      <li><b>Timeline color space:</b> <b>Rec.709-A</b>.</li>
+      <li><b>Output color space:</b> Same as Timeline (Rec.709-A).</li>
+      <li>To make this your default: go to <b>Presets</b> in the same sidebar → right-click <b>Current Project</b> → <b>Save As User Default Config</b>. That's the "same current settings as preset" step from your notes.</li>
+      <li>Click <b>Save</b>.</li>
+    </ol>
+    <div class="why"><b>Why Rec.709-A and not Gamma 2.4:</b> the "A" means Apple. Mac apps (QuickTime, Finder, Instagram uploads from Mac) apply a 1.96 gamma. Rec.709-A tells Resolve to preview and tag your video that way, so what you grade = what you post. Your notes also mention DaVinci Wide Gamut — that's a more advanced "color managed" workflow with a wider range; stick with YRGB + Rec.709-A until the Color module feels easy.</div>
+    <label class="done"><input type="checkbox" data-id="start-3"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">4</span>Timeline settings for 4K</h3>
+    <ol>
+      <li>Project Settings (⚙ bottom-right) → <b>Master Settings</b>.</li>
+      <li><b>Timeline resolution:</b> 3840 × 2160 Ultra HD.</li>
+      <li><b>Timeline frame rate:</b> match your footage — 25 fps for normal shots (PAL/South Africa), or 24 for a film feel. Set this <b>before</b> importing; it locks once media is added.</li>
+      <li><b>Playback frame rate:</b> same as timeline.</li>
+      <li>Optional but smart on a MacBook: under <b>Optimized Media and Render Cache</b>, set format to <b>ProRes 422 Proxy</b>. If 4K playback ever stutters: <span class="loc">Playback menu → Render Cache → Smart</span>.</li>
+    </ol>
+    <div class="why"><b>Tip for slow-mo:</b> shoot 50/60 fps on the Pocket 3, drop it into a 25/30 fps timeline, right-click the clip → <b>Retime Controls</b> (<kbd>⌘ R</kbd>) and slow to 50%.</div>
+    <label class="done"><input type="checkbox" data-id="start-4"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">5</span>Import & organise media</h3>
+    <ol>
+      <li>Go to the <b>Media</b> page (first icon, bottom bar).</li>
+      <li>Top-left panel shows your Mac's drives; navigate to your footage folder.</li>
+      <li>Drag clips into the <b>Media Pool</b> (bottom half). If Resolve asks to change frame rate — say <b>no</b> if you already set it in Lesson 4.</li>
+      <li>Right-click in the Media Pool → <b>New Bin</b> (<kbd>⌘ ⇧ N</kbd>). Make bins: <i>A-ROLL, B-ROLL, MUSIC, SFX, GRAPHICS</i>.</li>
+      <li>Play any clip and tap <kbd>I</kbd> (in) and <kbd>O</kbd> (out) to pre-trim before it ever hits the timeline.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="start-5"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">6</span>Set up your cameras correctly</h3>
+    <ol>
+      <li><b>DJI Osmo Pocket 3:</b> in the DJI camera settings, shoot <b>4K, 10-bit, D-Log M</b> color profile. This is flat-looking footage with maximum grading room — the Color module teaches you to convert it.</li>
+      <li><b>Canon R50:</b> this camera has <b>no log profile</b> (no C-Log). Shoot Picture Style <b>Neutral</b> with sharpness and contrast reduced — that's your best "flat" option. It records normal Rec.709, so no conversion needed in Resolve.</li>
+      <li>Full Resolve settings for both are in the <b>Settings Vault</b> tab.</li>
+    </ol>
+    <div class="why"><b>Important:</b> your notes had a table listing "Canon Log 2/3" — those apply to Canon Cinema cameras, not the R50. Mixing Pocket 3 (log) + R50 (normal) footage is fine: only the Pocket 3 clips get a conversion node.</div>
+    <label class="done"><input type="checkbox" data-id="start-6"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+</section>
+
+<!-- ================= EDIT ================= -->
+<section class="panel" id="edit">
+  <div class="panel-head"><h2>Edit Page</h2><p>The timeline toolbar, cutting fast, keyframes and smooth animations — including everything from your notes, corrected and expanded.</p></div>
+
+  <div class="lesson"><h3><span class="num">1</span>The timeline toolbar, icon by icon <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>Look at the <span class="loc">row of small icons directly above the timeline</span>, left to right:</li>
+      <li><b>Selection Mode</b> (arrow) — <kbd>A</kbd>. Your normal cursor.</li>
+      <li><b>Trim Edit Mode</b> (the "ripple" from your notes) — <kbd>T</kbd>. When you shorten a clip in this mode, everything after it slides along to close the gap — "brings all videos with you".</li>
+      <li><b>Dynamic Trim</b> — <kbd>W</kbd>. Advanced; skip for now.</li>
+      <li><b>Blade Edit Mode</b> (razor) — <kbd>B</kbd>. Click to cut. (Pro habit: stay in Selection mode and use <kbd>⌘ B</kbd> to cut at the playhead instead.)</li>
+      <li><b>Snapping</b> (magnet) — <kbd>N</kbd>. Clips "stick" to each other's edges and the playhead, so cuts land exactly at the end of a clip.</li>
+      <li><b>Linked Selection</b> (chain link) — <kbd>⌘ ⇧ L</kbd>. Keeps a clip's video + audio locked together so you never knock them out of sync.</li>
+      <li><b>Flags & markers</b> — <kbd>M</kbd> drops a marker at the playhead (great for beat-marking music).</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="edit-1"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">2</span>Cutting fast (the JKL religion)</h3>
+    <ol>
+      <li><kbd>J</kbd> play backwards · <kbd>K</kbd> stop · <kbd>L</kbd> play forwards. Tap <kbd>L</kbd> twice = 2× speed. Keep your left hand there permanently.</li>
+      <li><kbd>⌘ B</kbd> — cut at the playhead.</li>
+      <li>Select the half you don't want → <kbd>⇧ ⌫</kbd> (Shift-Delete) — <b>ripple delete</b>: removes the clip AND closes the gap in one move.</li>
+      <li><kbd>⌥ Y</kbd> selects every clip to the right of the playhead — then drag them all at once.</li>
+      <li><kbd>⌘ Z</kbd> undo, <kbd>⇧ ⌘ Z</kbd> redo, <kbd>⌘ S</kbd> save constantly.</li>
+    </ol>
+    <div class="why"><b>Drill:</b> edit one full B-roll sequence without touching the Blade tool — only <kbd>⌘ B</kbd> and <kbd>⇧ ⌫</kbd>. This alone doubles your speed.</div>
+    <label class="done"><input type="checkbox" data-id="edit-2"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">3</span>Keyframes (zooms, moves, punch-ins) <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>Select a clip → open the <span class="loc">Inspector (top-right corner)</span> → <b>Video → Transform</b>.</li>
+      <li>Park the playhead where the move should <b>start</b>. Click the <b>small diamond ◇ to the right of "Zoom"</b> — it turns red. First keyframe set.</li>
+      <li>Drag the playhead to where the move should <b>end</b>.</li>
+      <li>Change the Zoom value (e.g. 1.0 → 1.15). A second keyframe is added automatically.</li>
+      <li>To see keyframes on the clip itself: click the <span class="loc">diamond icon at the bottom-right of the clip</span> in the timeline — a keyframe lane opens underneath. Drag diamonds left/right to retime them.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="edit-3"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">4</span>Smooth ease in / ease out <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>On the clip in the timeline, click the <span class="loc">curve icon (next to the diamond, bottom-right of the clip)</span> — the <b>Curve Editor</b> opens.</li>
+      <li>In the dropdown above the curves, tick <b>Zoom</b> (or Transform) so its curve shows.</li>
+      <li>Drag a box around the keyframes you want to smooth (or click one).</li>
+      <li>Above the curve, click the <b>ease icons</b> — choose <b>Ease In & Out</b> (the ∿ shaped one).</li>
+      <li>Play it back — the move now starts and ends softly instead of robotically.</li>
+    </ol>
+    <div class="why"><b>Rule:</b> every camera-move keyframe gets eased. Linear keyframes are the #1 giveaway of a beginner edit.</div>
+    <label class="done"><input type="checkbox" data-id="edit-4"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">5</span>Transitions done tastefully</h3>
+    <ol>
+      <li><span class="loc">Effects panel (top-left button "Effects")</span> → <b>Video Transitions</b>.</li>
+      <li>Drag <b>Cross Dissolve</b> onto the join between two clips — or select the edit point and press <kbd>⌘ T</kbd> for the default transition.</li>
+      <li>Drag the transition's edge in the timeline to change its length (12–20 frames feels natural).</li>
+      <li>Right-click any transition → <b>Set As Standard Transition</b> to change what <kbd>⌘ T</kbd> applies.</li>
+    </ol>
+    <div class="why"><b>Taste rule:</b> 90% of your cuts should be straight cuts. Dissolves = time passing. Anything spinning/swooshing = only if the video's energy demands it.</div>
+    <label class="done"><input type="checkbox" data-id="edit-5"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">6</span>Speed changes & ramps</h3>
+    <ol>
+      <li>Right-click a clip → <b>Change Clip Speed</b> for a simple % change.</li>
+      <li>For ramps: right-click → <b>Retime Controls</b> (<kbd>⌘ R</kbd>). Blue bar appears on the clip.</li>
+      <li>Click the small arrow at the bottom of the clip → <b>Add Speed Point</b> where you want speed to change.</li>
+      <li>Drag the speed handles between points (e.g. 100% → 30% → 100%).</li>
+      <li>Then right-click → <b>Retime Curve</b> and ease the speed keyframes for buttery ramps.</li>
+      <li>In the Inspector, set <b>Retime Process → Optical Flow</b> for smooth slow motion (only when footage was shot at high fps).</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="edit-6"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">7</span>Compound clips & staying organised</h3>
+    <ol>
+      <li>Select several clips → right-click → <b>New Compound Clip</b> — they become one block you can move, grade or animate as a unit.</li>
+      <li>Right-click the compound → <b>Open in Timeline</b> to edit inside it; use the path at the bottom-left of the timeline to step back out.</li>
+      <li>Right-click the timeline track header on the left → <b>Add Track</b>. Keep a convention: V1 A-roll, V2 B-roll, V3 graphics; A1 voice, A2 music, A3 SFX.</li>
+      <li>Click a clip and press <kbd>D</kbd> to disable/enable it (your "mute the video" trick — audio clips too).</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="edit-7"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+</section>
+
+<!-- ================= COLOR ================= -->
+<section class="panel" id="color">
+  <div class="panel-head"><h2>Color Page</h2><p>Your 6-node grading system — built directly from your notes, in the correct order, with every icon located.</p></div>
+
+  <div class="lesson"><h3><span class="num">1</span>Build the 6-node tree <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>Open the <b>Color</b> page. The <span class="loc">node graph is the panel at the top-right</span>; your first node exists already.</li>
+      <li>Press <kbd>⌥ S</kbd> five times to add five more <b>serial nodes</b> (your "Options + S").</li>
+      <li>Right-click each node → <b>Node Label</b> and name them, left to right:</li>
+      <li><b>01 CST</b> (log conversion) → <b>02 WHITE BALANCE</b> → <b>03 EXPOSURE</b> → <b>04 SATURATION</b> → <b>05 CURVES</b> → <b>06 LUT</b>.</li>
+      <li>Click a node to work on it; the small number at its bottom-left shows selection order.</li>
+    </ol>
+    <div class="why"><b>One correction to your notes:</b> your list had CST in the middle — put it <b>first</b>. Everything downstream (WB, exposure, saturation) then works on normal-looking Rec.709 footage, which makes the scopes and wheels behave predictably. The LUT stays <b>last</b> — it's the "look" on top of a clean correction.</div>
+    <label class="done"><input type="checkbox" data-id="color-1"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">2</span>Node 1 — CST for log footage <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>Select node 01. Click <span class="loc">Effects (top-right corner of the Color page)</span>.</li>
+      <li>Search <b>"Color Space Transform"</b> → drag it onto the node.</li>
+      <li>In the settings that open (Inspector-style panel):</li>
+      <li><b>DJI Pocket 3 footage:</b> Input Color Space = <b>DJI D-Gamut</b> · Input Gamma = <b>DJI D-Log M</b> (note the M — the Pocket 3 shoots D-Log <b>M</b>, not full D-Log).</li>
+      <li><b>Output Color Space</b> = Rec.709 · <b>Output Gamma</b> = Rec.709-A (to match your project).</li>
+      <li>Leave Tone Mapping = DaVinci, Gamut Mapping = Saturation Compression (defaults) — they stop highlights clipping ugly.</li>
+      <li><b>Canon R50 footage:</b> skip this node entirely (it's already Rec.709) — just leave node 01 empty for those clips.</li>
+    </ol>
+    <div class="why"><b>Reference table from your notes (for other cameras you may grade):</b> Sony → S-Log3 / S-Gamut3.Cine · Canon Cinema → Canon Log 2 or 3 / Cinema Gamut · DJI drones → D-Log / D-Gamut · Panasonic → V-Log / V-Gamut.</div>
+    <label class="done"><input type="checkbox" data-id="color-2"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">3</span>Node 2 — White balance with the vectorscope <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>Select node 02. Open scopes: <span class="loc">bottom-right of the Color page, the small graph icon / dropdown</span> → choose <b>Vectorscope</b>.</li>
+      <li>Click the <span class="loc">settings icon right next to the scope dropdown</span> and turn on: <b>Show 2x zoom</b>, <b>Show skin tone indicator</b>, <b>Show graticule</b>.</li>
+      <li>The blob in the middle = your image's color balance. Dead center = neutral. Drifted toward B = too cool, toward R/Y = too warm.</li>
+      <li>Use the <b>Temp</b> slider (above the color wheels) or drag the <b>Offset wheel</b> (4th wheel) until whites/greys pull the blob to the center.</li>
+      <li>If there's skin in the shot: the thin diagonal line is the <b>skin tone indicator</b> — skin should sit right on that line.</li>
+    </ol>
+    <div class="why"><b>Your notes' second method (RGB align):</b> switch the scope to <b>Waveform</b>, settings icon → turn ON <b>Colorize</b>. Find something white/grey/black in the shot. The red, green and blue traces should sit at the same height there. Whichever channel sits higher = too much of that color; pull it down with the Lift (blacks) or Gain (whites) wheel's color ring.</div>
+    <label class="done"><input type="checkbox" data-id="color-3"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">4</span>Node 3 — Exposure with the waveform <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>Select node 03. Scope dropdown → <b>Waveform</b>. In the scope settings: turn ON the <b>Y</b> option, turn OFF Colorize, and via the <b>••• menu → Waveform Scale Style → Percentage</b>.</li>
+      <li>Read it: bottom (0) = pure black, top (100) = pure white. Left-to-right matches your image left-to-right.</li>
+      <li>Now the four wheels (your notes, exactly right):</li>
+      <li><b>Lift = shadows</b> — set your darkest areas to sit around 2–10.</li>
+      <li><b>Gamma = midtones</b> — overall brightness feel; skin usually lives around 50–70.</li>
+      <li><b>Gain = highlights</b> — brightest areas near 90–95; don't slam into 100 (clipped = detail gone forever).</li>
+      <li><b>Offset = everything at once</b> — global exposure.</li>
+      <li>Night shots are <i>supposed</i> to sit low on the waveform — don't force them bright (your notes' night-shot observation is spot on).</li>
+    </ol>
+    <div class="why"><b>Optional contrast node:</b> your notes mention it — add a node after exposure, and in the <b>Primaries panel use the Contrast and Pivot dials</b> (below the wheels). Pivot chooses the brightness point the contrast expands around: lower pivot = protects shadows, higher = protects highlights.</div>
+    <label class="done"><input type="checkbox" data-id="color-4"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">5</span>Node 4 — Saturation two ways <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li><b>Way 1 — Color Slice:</b> select node 04, click the <span class="loc">teardrop icon in the palette row (middle of the screen, under the viewer)</span>. Adjust overall saturation, then nudge individual colors — subtle is best, exactly as your notes say.</li>
+      <li><b>Way 2 — the cinematic HSV trick:</b></li>
+      <li>Right-click node 04 → <b>Color Space → HSV</b>.</li>
+      <li>Right-click again → <b>Channels</b> (or use the RGB channel buttons) → <b>untick channels 1 and 3</b>, leaving only channel 2 (Saturation).</li>
+      <li>Now the <b>Gain dial saturates everything</b> (global) and the <b>Gamma dial saturates only the less-saturated areas</b> — push Gamma more than Gain.</li>
+      <li>Result: already-vivid colors don't blow out while flat areas come alive. This is the "more cinematic saturation" from your notes.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="color-5"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">6</span>Node 5 — Curves <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>Select node 05 → click the <span class="loc">Curves icon (next to the teardrop in the palette row)</span> → "Custom".</li>
+      <li>Click twice on the diagonal line to add two points: one at ~25% (shadows), one at ~75% (highlights).</li>
+      <li>Pull the low point slightly down, the high point slightly up = a gentle <b>S-curve</b> = filmic contrast. Watch the waveform — tiny moves are enough (your notes' "harsh adjustment" warning).</li>
+      <li><b>Hue vs Hue</b> (tab inside Curves): click on a color band and drag up/down to shift that hue — e.g. push yellowish greens toward richer green, like the curve in your screenshot.</li>
+      <li>Also explore <b>Hue vs Sat</b> (saturate/desaturate one color) and <b>Lum vs Sat</b> (desaturate shadows for a filmic feel).</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="color-6"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">7</span>Node 6 — The film LUT at 20% <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>Select node 06. Click the <span class="loc">LUTs button (top-left corner of the Color page)</span>.</li>
+      <li>Search <b>"Kodak"</b> → find <b>Rec709 Kodak 2383 D65</b>. Hover to preview, double-click (or drag onto the node) to apply.</li>
+      <li>Full strength is way too much. Open the <span class="loc">Key palette — second-last icon in the palette row (a small key symbol)</span>.</li>
+      <li>Set <b>Key Output Gain ≈ 0.2</b> — the LUT now blends at ~20% strength.</li>
+      <li>Now bounce back through nodes 02–05 and re-balance — the LUT shifts everything slightly ("adjust as needed", per your notes).</li>
+    </ol>
+    <div class="why"><b>What this LUT is:</b> an emulation of Kodak 2383 print film — the stock countless cinema releases were printed on. At 20% it adds subtle teal shadows, warm highlights and a gentle highlight rolloff.</div>
+    <label class="done"><input type="checkbox" data-id="color-7"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">8</span>Save it as a PowerGrade <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>With your finished grade on screen, right-click the <b>viewer</b> → <b>Grab Still</b>.</li>
+      <li>Open the <span class="loc">Gallery (top-left button of the Color page)</span>.</li>
+      <li>In the Gallery's left sidebar, find the <b>PowerGrades</b> album — drag your still into it. (Stills in normal albums live in one project; PowerGrades follow you into <b>every</b> project.)</li>
+      <li>Next project: Gallery → PowerGrades → right-click your still → <b>Apply Grade</b>. Whole node tree lands instantly.</li>
+      <li>Then just fix the CST per camera and tweak WB/exposure per clip.</li>
+    </ol>
+    <div class="why"><b>Also learn:</b> with multiple clips graded, middle-click-drag (or right-click → Apply Grade) from a graded clip's thumbnail to another clip in the strip below to copy grades shot-to-shot. And <kbd>⌘ D</kbd> toggles your grade on/off to compare with the original.</div>
+    <label class="done"><input type="checkbox" data-id="color-8"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">9</span>Reading scopes like a colorist</h3>
+    <ol>
+      <li><b>Waveform</b> = brightness map (exposure). Your two screenshots show exactly this: a well-exposed shot spreads 0–100 with nothing flat-lining at the top.</li>
+      <li><b>Vectorscope</b> = color direction + intensity. The trace in your 4th screenshot leaning hard toward R = a very warm/red shot; the skin-tone line runs toward the R–Y corner.</li>
+      <li><b>Parade</b> = waveform split into R, G, B side by side — the fastest white-balance check (all three should match on neutral objects).</li>
+      <li><b>Histogram</b> = how much of the image lives at each brightness. Peaks slammed against the edges = crushed/clipped.</li>
+      <li>Habit: grade with scopes visible <b>always</b>. Your eyes adapt and lie; scopes don't — especially on a MacBook screen at random brightness.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="color-9"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+</section>
+
+<!-- ================= MASKING ================= -->
+<section class="panel" id="mask">
+  <div class="panel-head"><h2>Masking Masterclass</h2><p>Grade one part of the frame without Magic Mask (Studio-only). Power Windows + Tracker + Qualifier is how colorists did it for decades — and it's all free.</p></div>
+
+  <div class="lesson"><h3><span class="num">1</span>Power Windows — your mask shapes <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>On the Color page, add a new serial node (<kbd>⌥ S</kbd>) after your grade — masks go on their own node.</li>
+      <li>Click the <span class="loc">Window icon in the palette row — the circle with 4 dashes around it</span> (your "circle with 4 lines").</li>
+      <li>Click a shape to activate it: <b>Circle</b>, <b>Linear</b> (rectangle), <b>Polygon</b> (click-to-draw custom points), <b>Curve</b> (freehand bezier — the most powerful), <b>Gradient</b> (half the frame, perfect for skies).</li>
+      <li>In the viewer, drag the shape over your subject. Corner handles resize; the outer dotted line is the <b>feather</b> — drag it further from the solid line for a softer edge (your "thinner circles feathers it", inverted: <i>wider gap = softer</i>).</li>
+      <li>Now anything you do in this node (gamma, gain, saturation) only affects <b>inside</b> the window.</li>
+      <li>To affect the <b>outside</b> instead: click the <span class="loc">invert icon (two overlapping squares) next to your shape's row</span> in the Window palette.</li>
+      <li>Press <kbd>⇧ `</kbd> (or the wireframe icon under the viewer) to hide/show the window outline while judging the effect.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="mask-1"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">2</span>Track the window (the Magic Mask killer) <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>With your window node selected, open the <span class="loc">Tracker palette — the crosshair/target icon in the palette row</span>.</li>
+      <li>Make sure mode is <b>Window</b> (top-right of the tracker panel).</li>
+      <li>Park the playhead where the window fits best, then press <b>Track Forward ▶</b> and afterwards <b>Track Reverse ◀</b> (your notes, exactly).</li>
+      <li>Resolve's tracker analyses pan, tilt, zoom and rotation — the window now glues itself to your subject through the shot.</li>
+      <li>If it drifts on some frames: switch the tracker dropdown from <b>Clip</b> to <b>Frame</b>, go to the bad frame, and nudge the window — it becomes a correction keyframe on top of the track.</li>
+    </ol>
+    <div class="why"><b>This combo — a soft window + tracker — covers 90% of what people use Magic Mask for</b> (brightening a face, vignetting a subject, relighting). It's also more reliable on fast motion than Magic Mask.</div>
+    <label class="done"><input type="checkbox" data-id="mask-2"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">3</span>The Qualifier — masking by color</h3>
+    <ol>
+      <li>New node. Click the <span class="loc">Qualifier icon — the eyedropper in the palette row</span>.</li>
+      <li>With the main eyedropper selected, <b>drag across the color in the viewer</b> you want to isolate (sky, grass, a shirt, skin).</li>
+      <li>Click the <span class="loc">Highlight icon above the viewer (the magic-wand-ish icon)</span> or press <kbd>⇧ H</kbd> — the viewer now shows only what's selected, everything else grey.</li>
+      <li>Refine with the <b>+ eyedropper</b> (add areas) and <b>− eyedropper</b> (remove areas).</li>
+      <li>In the <b>Matte Finesse</b> section below: raise <b>Clean Black</b> (removes noise speckles outside), then <b>Clean White</b> (fills holes inside), then a little <b>Blur Radius</b> to soften the edge.</li>
+      <li>Turn Highlight off and grade — only that color range changes.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="mask-3"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">4</span>Combine Qualifier + Window (the pro move)</h3>
+    <ol>
+      <li>Problem: you qualify skin, but the wooden floor is a similar tone and gets selected too.</li>
+      <li>Solution: on the <b>same node</b>, also draw a Power Window loosely around your subject.</li>
+      <li>The node's mask = qualifier <b>AND</b> window combined — only skin-colored pixels <i>inside</i> the window are affected.</li>
+      <li>Track the window (Lesson 2) so the combo follows the subject.</li>
+      <li>This is exactly how you fake Magic Mask's "person isolation": loose tracked window + skin qualifier inside it.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="mask-4"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">5</span>Outside node — grade the background separately <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>With your masked node selected: right-click it → <b>Add Node → Add Outside</b> (or press <kbd>⌥ O</kbd>).</li>
+      <li>A new node appears whose mask is the exact <b>inverse</b> — everything your window/qualifier did NOT select.</li>
+      <li>Classic recipe: inside node = lift subject's midtones slightly; outside node = darken gain + desaturate a touch. Instant subject "pop", like relighting the scene.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="mask-5"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">6</span>Parallel nodes & a clean tree <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>To run several masks that don't interfere with each other: select a node → <kbd>⌥ P</kbd> adds a <b>parallel node</b> (they sit stacked, fed by the same source, merged after).</li>
+      <li>Use one parallel branch per mask: face window / sky qualifier / ground gradient.</li>
+      <li>Messy graph? Right-click empty node-graph space → <b>Cleanup Node Graph</b> (your notes' tip) — everything aligns neatly.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="mask-6"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">7</span>Alpha output — see & export the mask <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>Right-click empty space in the node graph → <b>Add Alpha Output</b>. A blue dot appears at the far right edge of the graph.</li>
+      <li>Drag from your mask node's <b>blue square output</b> to that blue dot.</li>
+      <li>The masked area is now the clip's transparency — the background disappears in the Edit page, so whatever is on the track below shows through.</li>
+      <li>Use this for: putting text <i>behind</i> a subject, sky replacement, layering a graded subject over a different background.</li>
+      <li>To just <i>check</i> a matte without alpha: use the Highlight modes above the viewer (the B&W mode shows the matte as white-on-black).</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="mask-7"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">8</span>Manual keyframing — when tracking can't cope</h3>
+    <ol>
+      <li>Subject changes shape (arms out, turning around)? Use the <b>Curve window</b> and animate it by hand.</li>
+      <li>Open the <span class="loc">Keyframes panel — the icon at the top-right of the Color page (next to scopes)</span>.</li>
+      <li>Expand your node's row → find <b>Linear/Circ. Win</b>. Click the <b>diamond/keyframe toggle</b> on that row to arm auto-keyframing.</li>
+      <li>Move a few frames → reshape the window's points → a keyframe records. Repeat every 5–10 frames; Resolve interpolates between.</li>
+      <li>Workflow: track first for position, then hand-keyframe only the shape changes on top. That's a rotoscope — the real skill Magic Mask automates, and now you own it.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="mask-8"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+</section>
+
+<!-- ================= FUSION ================= -->
+<section class="panel" id="fusion">
+  <div class="panel-head"><h2>Fusion Page</h2><p>Motion graphics and VFX. Node-based like the Color page — you already think this way. Twelve lessons from titles to screen replacements, green screen and object removal — all free-version.</p></div>
+
+  <div class="lesson"><h3><span class="num">1</span>How Fusion thinks</h3>
+    <ol>
+      <li>Park the playhead over a clip on the Edit page, then open the <b>Fusion</b> page (magic-wand icon, bottom bar).</li>
+      <li>Bottom half = the <b>node graph</b>. Your clip enters as <b>MediaIn1</b> and leaves as <b>MediaOut1</b> — everything you build sits between them.</li>
+      <li>Top half = two viewers. Select any node and press <kbd>1</kbd> to see it in the left viewer, <kbd>2</kbd> for the right.</li>
+      <li>Nodes connect out → in. <b>Yellow input = background, green = foreground, blue = mask.</b></li>
+      <li>Add nodes from the <span class="loc">toolbar of small icons above the node graph</span>, or press <kbd>⇧ Space</kbd> to search every node by name.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="fusion-1"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">2</span>Text+ — proper titles</h3>
+    <ol>
+      <li>Click the <b>Text+ icon (T)</b> in the toolbar; a Text1 node appears.</li>
+      <li>Hold <kbd>⇧</kbd> and drag Text1 onto the line between MediaIn and MediaOut — Resolve inserts a <b>Merge</b> node automatically (text = foreground over your video).</li>
+      <li>Select Text1 → the <span class="loc">Inspector (right side)</span> shows Font, Size, Tracking, Shading tabs.</li>
+      <li><b>Shading tab:</b> layer 1 = fill; enable layer 2 for outline, 3 for shadow, 4 for border — this is how you build thumbnail-grade text.</li>
+      <li>Faster alternative for simple titles: Edit page → Effects → Titles → drag <b>Text+</b> onto a track above your clip, edit in the Inspector.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="fusion-2"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">3</span>Animating in Fusion</h3>
+    <ol>
+      <li>Keyframing works like the Edit page: in the Inspector, click the <b>◇ diamond next to any property</b> at your start frame, move the playhead, change the value.</li>
+      <li>Open the <b>Spline panel (top-right button "Spline")</b> to see animation curves.</li>
+      <li>Select keyframes there and press <kbd>⇧ S</kbd> to smooth them (ease) — same taste rule as editing: everything eases.</li>
+      <li>Try it: animate Text+ <b>Size</b> from 0 → 0.08 over 12 frames with smoothing = a clean pop-on title.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="fusion-3"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">4</span>Masks in Fusion</h3>
+    <ol>
+      <li>Toolbar mask shapes: <b>Ellipse, Rectangle, Polygon, B-Spline</b>.</li>
+      <li>Drag a mask node's output into the <b>blue mask input</b> of any effect node — the effect now only happens inside the mask.</li>
+      <li>Example: add a <b>Blur</b> node on your footage, connect an Ellipse mask to it, invert the mask (Inspector → Invert) = everything blurred except your subject.</li>
+      <li>Polygon masks are Fusion's rotoscope tool — click to draw around anything; keyframing the shape is automatic once you move the playhead and adjust points.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="fusion-4"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">5</span>Tracking text to objects</h3>
+    <ol>
+      <li>Press <kbd>⇧ Space</kbd> → search <b>Tracker</b> → add it after MediaIn.</li>
+      <li>In the viewer, drag the small tracker box onto a high-contrast point (corner of a sign, a logo).</li>
+      <li>Inspector → press the <b>Track Forward</b> button (rightmost arrows).</li>
+      <li>Inspector → <b>Operation tab → Operation: Match Move</b>, and connect your Text+ into the Tracker's foreground.</li>
+      <li>Your text is now pinned to the moving object — the classic "label following a product" shot.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="fusion-5"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">6</span>Planar Tracker — screen replacements</h3>
+    <ol>
+      <li>The party trick: replace a phone/laptop/TV screen in your shot with any image or video.</li>
+      <li>Press <kbd>⇧ Space</kbd> → search <b>Planar Tracker</b> → insert it after MediaIn.</li>
+      <li>With the Planar Tracker node selected, <b>click around the screen's corners in the viewer</b> to draw a polygon on the flat surface.</li>
+      <li>Inspector → press <b>Track to End</b> (and Track to Start if needed). It follows the surface's perspective, not just position.</li>
+      <li>Inspector → <b>Operation: Corner Pin</b>. Drag your replacement image from the Media Pool into the node graph (it becomes MediaIn2) and connect it to the Planar Tracker's second input.</li>
+      <li>The new image is now pinned to the screen with correct perspective through the whole move.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="fusion-7"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">7</span>Build a lower third from scratch</h3>
+    <ol>
+      <li>Add a <b>Background node</b> (toolbar) → Inspector: pick your brand color (FOM navy: 02367B) and set it to a solid.</li>
+      <li>Add a <b>Rectangle mask</b> and connect it to the Background's blue mask input → shape it into a bar in the viewer.</li>
+      <li>Merge the Background over MediaIn (<kbd>⇧</kbd>-drag it onto the connection line), then Merge a <b>Text+</b> with the name/title on top.</li>
+      <li>Animate the entrance: select the Merge holding the bar → Inspector → keyframe <b>Center</b> from off-screen left to final position over ~15 frames.</li>
+      <li>Open <b>Spline</b>, select the keyframes, press <kbd>⇧ S</kbd> to ease. Offset the text's animation by ~5 frames so it follows the bar in.</li>
+      <li>You've just built what template packs sell — and it's in your brand.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="fusion-8"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">8</span>Green screen with the Delta Keyer</h3>
+    <ol>
+      <li>Yes — pro keying is in the <b>free</b> version. Press <kbd>⇧ Space</kbd> → <b>Delta Keyer</b> → insert after MediaIn.</li>
+      <li>Inspector → click the <b>Background Color eyedropper</b>, then drag across the green in the viewer.</li>
+      <li>Check the matte: click the viewer's <span class="loc">color/alpha toggle (small circle icon under the viewer)</span> — you want solid white subject on solid black.</li>
+      <li>Grey patches? Inspector → <b>Matte tab</b>: raise <b>Clean Background</b> (fix grey in the black) and <b>Clean Foreground</b> (fix grey in the white), tiny amounts of Blur for hair edges.</li>
+      <li>Merge your keyed subject <b>over</b> a new background (background = yellow input, subject = green input).</li>
+      <li>Sell the composite: match the subject's brightness/color to the background on the Color page after.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="fusion-9"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">9</span>Blur, Glow & masked effects</h3>
+    <ol>
+      <li><b>Blur node:</b> the workhorse. Feed it a mask (Lesson 4) to blur only part of the frame — fake shallow depth, censor a numberplate, soften a background.</li>
+      <li><b>Glow node:</b> add after MediaIn, drop <b>Threshold</b> to ~0.8 so only highlights bloom — instant dreamy sunset/neon look. Subtle Gain (0.2–0.4).</li>
+      <li><b>Directional Blur:</b> horizontal streaks for speed/whip effects — keyframe its Length from 0 → 0.05 → 0 across a transition.</li>
+      <li><b>Sharpen node:</b> tiny amounts (0.2) on soft footage; never on skin close-ups.</li>
+      <li>Pattern to internalise: <i>any effect + any mask + keyframes</i> = most "advanced" edits you see on social media.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="fusion-10"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">10</span>Paint node — remove things from shots</h3>
+    <ol>
+      <li>Press <kbd>⇧ Space</kbd> → <b>Paint</b> → insert after MediaIn.</li>
+      <li>In the toolbar above the viewer, pick the <b>Clone</b> (stamp) tool.</li>
+      <li>Set brush size in the Inspector, then <kbd>⌥</kbd>-click a clean area to sample, and paint over the thing you're removing (a bin, a cable, a logo).</li>
+      <li>Crucial: in the Inspector's <b>Stroke Controls</b>, set <b>Stroke Duration</b> to cover the whole clip length, or the fix vanishes after one frame.</li>
+      <li>Works perfectly on locked-off shots; on moving shots, combine with a Tracker (Lesson 5) or keyframe the stroke's Center.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="fusion-11"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">11</span>Camera shake & the Perturb modifier</h3>
+    <ol>
+      <li>Modifiers = free automatic animation. Add a <b>Transform node</b> after MediaIn and zoom Size to ~1.05 (so edges don't show).</li>
+      <li>Right-click the word <b>Center</b> in the Inspector → <b>Modify With → Perturb</b>.</li>
+      <li>A <b>Modifiers tab</b> appears (top of Inspector): set <b>Strength ~0.001–0.003</b> and <b>Speed ~2–4</b> = organic handheld shake on static footage.</li>
+      <li>Same trick on Text+ Size = nervous energy titles; on a Glow's Gain = flicker.</li>
+      <li>Explore the other modifiers in that right-click menu (Shake, Follower for cascading text) — this menu is Fusion's hidden superpower.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="fusion-12"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">12</span>Reusing your work</h3>
+    <ol>
+      <li>Select the nodes of something you built → right-click → <b>Create Macro</b> to save it as a reusable tool.</li>
+      <li>Or simpler: select the nodes → <kbd>⌘ C</kbd>, and paste them into any other clip's Fusion comp.</li>
+      <li>Anything animated in Fusion can also be saved from the Edit page: right-click the clip → <b>Create Fusion Clip</b> groups layers for Fusion work.</li>
+      <li>Realistic path: use Fusion for titles, lower-thirds, tracked labels and masks. Ignore 3D and particles until those are boring.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="fusion-6"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+</section>
+
+<!-- ================= AUDIO ================= -->
+<section class="panel" id="audio">
+  <div class="panel-head"><h2>Fairlight (Audio)</h2><p>Sound is half the video. Levels, cleanup, and your reverb-tail beat-drop trick — fully integrated from your notes.</p></div>
+
+  <div class="lesson"><h3><span class="num">1</span>Levels that don't get you muted</h3>
+    <ol>
+      <li>Open the <b>Fairlight</b> page (music note, bottom bar). Meters live on the right.</li>
+      <li>Targets while playing: <b>voice peaks around −12 to −6 dB</b> · <b>music under voice at −25 to −20 dB</b> · <b>SFX to taste ~−18 dB</b>. Never let the meter hit 0 (clipping).</li>
+      <li>Change a clip's volume fast: select it and press <kbd>⌘ ⌥ ↑ / ↓</kbd>, or drag the thin horizontal line across the clip.</li>
+      <li>Whole-track volume: use the <b>Mixer</b> faders (right side).</li>
+      <li>Final loudness for YouTube ≈ <b>−14 LUFS</b> — watch the <b>Loudness meter</b> next to the level meters while playing your video through.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="audio-1"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">2</span>Fades & the audio-leads-video rule <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>Hover a clip's top corner — a small <b>white marker</b> appears. Drag it inward = fade in/out. Do this on every music clip's end ("simple fade out", per your notes).</li>
+      <li><b>J-cut</b> (audio leads): let the next scene's audio start <i>before</i> its video — your notes' "let audio be more than video". Hold <kbd>⌥</kbd> and click just the audio to select it separately, then extend it left under the previous clip.</li>
+      <li><b>L-cut</b>: previous audio continues under the new shot. These two cuts are what makes edits feel professional and connected.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="audio-2"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">3</span>Your reverb-tail ending (beat-drop outro) <span class="tagz notes">From your notes</span></h3>
+    <ol>
+      <li>On the Edit page, park a few frames <b>before</b> the beat drop / where the video ends.</li>
+      <li>Cut the music there (<kbd>⌘ B</kbd>) and delete the rest.</li>
+      <li><kbd>⌥</kbd> + drag the last music clip <b>down</b> to a free track = duplicate it.</li>
+      <li>Right-click the duplicate → <b>New Compound Clip</b> → Create.</li>
+      <li>Right-click the compound → <b>Open in Timeline</b>. Inside: duplicate the audio again, extend it a few frames longer, and <b>disable</b> the extension (<kbd>D</kbd>) — this pads the compound so the reverb has room to ring out.</li>
+      <li>Go back to your main timeline (breadcrumb bottom-left) and extend the compound clip's right edge a bit longer.</li>
+      <li><span class="loc">Effects → Audio FX</span> → search <b>Reverb</b> → drag it onto the compound clip.</li>
+      <li>In the reverb window: <b>Room Size ≈ 70–80 · Reverb Time ≈ 3000 ms · Output mix ≈ 50</b>.</li>
+      <li>Click the <b>(+)</b> in the plugin header to save these as a preset — next video is one drag.</li>
+      <li>Result: music cuts on the drop, but its echo washes out naturally instead of dying abruptly.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="audio-3"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">4</span>Voice cleanup with EQ</h3>
+    <ol>
+      <li>Fairlight page → in the <b>Mixer</b>, double-click the <b>EQ graph</b> on your voice track's channel strip.</li>
+      <li><b>Band 1 (low cut):</b> enable it, set ~80–100 Hz — removes rumble, handling noise, air-con.</li>
+      <li>Small dip around <b>300–400 Hz</b> if the voice sounds boxy (recorded in a room).</li>
+      <li>Gentle boost around <b>3–5 kHz</b> (+2 dB) for clarity, and a touch at <b>10 kHz</b> for "air".</li>
+      <li>Free noise reduction: Effects → Audio FX → <b>Noise Reduction</b> → drag onto the clip → play a silent gap → click <b>Learn</b> → play on.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="audio-4"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">5</span>Compression — even, confident voice</h3>
+    <ol>
+      <li>Mixer → your voice track → click the <b>Dynamics</b> cell → enable <b>Compressor</b>.</li>
+      <li>Settings that just work: <b>Threshold</b> lowered until the gain-reduction meter dips 3–6 dB on loud words · <b>Ratio 3:1</b> · Attack ~10 ms · Release ~100 ms.</li>
+      <li>Raise <b>Makeup gain</b> to bring the level back up.</li>
+      <li>What it does: quiet words come up, loud words come down = the "produced" voice sound of every good YouTube video.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="audio-5"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">6</span>Music ducking (manual, free)</h3>
+    <ol>
+      <li>On the music clip, <kbd>⌥</kbd> + click directly on its <b>volume line</b> to add a point. Add four: before voice starts, as voice starts, as voice ends, after.</li>
+      <li>Drag the middle two down ~8–10 dB — music dips under speech and swells back after.</li>
+      <li>Faster at scale: keyframe the whole music <b>track fader</b> in the Fairlight mixer instead of per-clip.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="audio-6"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+</section>
+
+<!-- ================= DELIVER ================= -->
+<section class="panel" id="deliver">
+  <div class="panel-head"><h2>Deliver Page</h2><p>Getting your 4K grade out of Resolve looking exactly like it did inside. Exact numbers live in the Settings Vault too.</p></div>
+
+  <div class="lesson"><h3><span class="num">1</span>The 4K master export (do this every time)</h3>
+    <ol>
+      <li>Open the <b>Deliver</b> page (rocket icon). Presets run across the top; click <b>Custom Export</b>.</li>
+      <li><b>Video tab:</b> Format <b>QuickTime</b> · Codec <b>H.265</b> (best quality-per-MB; use H.264 only if a platform rejects H.265).</li>
+      <li>Resolution <b>3840 × 2160</b> · Frame rate = your timeline.</li>
+      <li>Quality → <b>Restrict to 60,000 Kb/s</b> for H.265 (use 80,000 for H.264).</li>
+      <li><b>Audio tab:</b> Codec AAC · Bitrate 320 kb/s.</li>
+      <li>Filename + location → <b>Add to Render Queue</b> → <b>Render All</b> (queue is on the right).</li>
+    </ol>
+    <div class="why"><b>Free version reality:</b> the free version exports up to UHD 3840×2160 — exactly what you need. Studio adds hardware-accelerated encoding (faster) and 10-bit H.265 export; quality of a normal 4K upload is identical.</div>
+    <label class="done"><input type="checkbox" data-id="deliver-1"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">2</span>Why your export must match Rec.709-A</h3>
+    <ol>
+      <li>Because you set Timeline & Output color space to <b>Rec.709-A</b> (Start module, Lesson 3), the exported file is tagged the way Mac apps and phones expect.</li>
+      <li>Sanity check after every render: open the file in <b>QuickTime side-by-side with Resolve's viewer</b>. They should match. If QuickTime looks washed out, re-check Lesson 2 + 3 of the Start module.</li>
+      <li>Instagram/TikTok slightly crush uploads regardless — judge your grade on the phone once, then trust the pipeline.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="deliver-2"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">3</span>Vertical exports (Reels / TikTok / Shorts)</h3>
+    <ol>
+      <li>Best practice: duplicate your timeline (right-click it in the Media Pool → Duplicate Timeline).</li>
+      <li>Right-click the duplicate in the Media Pool → <span class="loc">Timelines → Timeline Settings</span> → untick <b>"Use Project Settings"</b> → set resolution <b>2160 × 3840</b> (or 1080 × 1920).</li>
+      <li>Reframe each clip: Inspector → Transform → Zoom & Position to recompose vertically. Keyframe position for subtle moves.</li>
+      <li>Deliver: H.265, 2160×3840 (or 1080×1920), ~20,000–30,000 Kb/s for 1080 vertical, audio AAC 320.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="deliver-3"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">4</span>Save your export as a preset</h3>
+    <ol>
+      <li>After setting everything in Lesson 1: click the <b>••• menu at the top-right of the Render Settings panel</b> → <b>Save As New Preset</b>.</li>
+      <li>Name it <b>"FOM 4K Master"</b>. It now appears in the preset row with YouTube/Vimeo etc.</li>
+      <li>Make a second one: <b>"FOM Vertical"</b> from Lesson 3.</li>
+      <li>Every future export = click preset → filename → Render All. Zero thinking.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="deliver-4"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">5</span>Archiving a project properly</h3>
+    <ol>
+      <li>Client work = never lose a project. On the opening Project Manager screen: right-click your project → <b>Export Project Archive</b> (.dra) — bundles project + media to a drive.</li>
+      <li>Lightweight backup (settings only, no media): right-click → <b>Export Project</b> (.drp).</li>
+      <li>Habit: archive every finished client project to an external SSD before deleting footage from your Mac.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="deliver-5"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+</section>
+
+<!-- ================= SHORTCUTS ================= -->
+<section class="panel" id="shortcuts">
+  <div class="panel-head"><h2>Mac Shortcuts</h2><p>Everything worth memorising, searchable. Learn 3 per session. Customise any of them under DaVinci Resolve → Keyboard Customization (<kbd>⌘ ⌥ K</kbd>).</p></div>
+  <input class="search" id="scSearch" type="text" placeholder="Search shortcuts… (try: cut, node, zoom)">
+  <div class="tbl-wrap"><table id="scTable">
+    <tr><th style="width:45%">Action</th><th>Shortcut</th></tr>
+    <tr class="sec-row"><td colspan="2">General</td></tr>
+    <tr><td>Save project</td><td><kbd>⌘ S</kbd></td></tr>
+    <tr><td>Undo / Redo</td><td><kbd>⌘ Z</kbd> / <kbd>⇧ ⌘ Z</kbd></td></tr>
+    <tr><td>Preferences</td><td><kbd>⌘ ,</kbd></td></tr>
+    <tr><td>Project Settings</td><td><kbd>⇧ 9</kbd></td></tr>
+    <tr><td>Import media</td><td><kbd>⌘ I</kbd></td></tr>
+    <tr><td>Full screen viewer</td><td><kbd>⌘ F</kbd> (or <kbd>P</kbd> on Color page)</td></tr>
+    <tr><td>Switch pages: Media / Cut / Edit / Fusion / Color / Fairlight / Deliver</td><td><kbd>⇧ 2</kbd> – <kbd>⇧ 8</kbd></td></tr>
+    <tr class="sec-row"><td colspan="2">Playback</td></tr>
+    <tr><td>Play backwards / stop / forwards</td><td><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td></tr>
+    <tr><td>Play / pause</td><td><kbd>Space</kbd></td></tr>
+    <tr><td>One frame back / forward</td><td><kbd>←</kbd> / <kbd>→</kbd></td></tr>
+    <tr><td>Previous / next edit point</td><td><kbd>↑</kbd> / <kbd>↓</kbd></td></tr>
+    <tr><td>Play around playhead (review a cut)</td><td><kbd>/</kbd></td></tr>
+    <tr><td>Loop playback</td><td><kbd>⌘ /</kbd></td></tr>
+    <tr><td>Go to timeline start / end</td><td><kbd>Home</kbd> / <kbd>End</kbd> (<kbd>Fn ←</kbd>/<kbd>Fn →</kbd>)</td></tr>
+    <tr class="sec-row"><td colspan="2">Editing</td></tr>
+    <tr><td>Cut at playhead</td><td><kbd>⌘ B</kbd></td></tr>
+    <tr><td>Ripple delete (remove + close gap)</td><td><kbd>⇧ ⌫</kbd></td></tr>
+    <tr><td>Delete (leave gap)</td><td><kbd>⌫</kbd></td></tr>
+    <tr><td>Mark in / out</td><td><kbd>I</kbd> / <kbd>O</kbd></td></tr>
+    <tr><td>Selection / Trim / Blade mode</td><td><kbd>A</kbd> / <kbd>T</kbd> / <kbd>B</kbd></td></tr>
+    <tr><td>Snapping on/off</td><td><kbd>N</kbd></td></tr>
+    <tr><td>Linked selection on/off</td><td><kbd>⌘ ⇧ L</kbd></td></tr>
+    <tr><td>Disable / enable clip</td><td><kbd>D</kbd></td></tr>
+    <tr><td>Add marker</td><td><kbd>M</kbd> (twice = edit marker)</td></tr>
+    <tr><td>Default transition on selected edit</td><td><kbd>⌘ T</kbd></td></tr>
+    <tr><td>Insert / Overwrite from source viewer</td><td><kbd>F9</kbd> / <kbd>F10</kbd></td></tr>
+    <tr><td>Select all clips right of playhead</td><td><kbd>⌥ Y</kbd></td></tr>
+    <tr><td>Retime controls</td><td><kbd>⌘ R</kbd></td></tr>
+    <tr><td>Copy / Paste clip</td><td><kbd>⌘ C</kbd> / <kbd>⌘ V</kbd></td></tr>
+    <tr><td>Paste attributes (grade, transform) onto clip</td><td><kbd>⌥ V</kbd></td></tr>
+    <tr><td>New compound clip</td><td>Right-click → New Compound Clip</td></tr>
+    <tr class="sec-row"><td colspan="2">Timeline view</td></tr>
+    <tr><td>Zoom in / out on timeline</td><td><kbd>⌘ =</kbd> / <kbd>⌘ −</kbd></td></tr>
+    <tr><td>Fit whole timeline to window</td><td><kbd>⇧ Z</kbd></td></tr>
+    <tr><td>Bigger / smaller track height</td><td><kbd>⌘ ⇧ =</kbd> / <kbd>⌘ ⇧ −</kbd></td></tr>
+    <tr class="sec-row"><td colspan="2">Color page</td></tr>
+    <tr><td>Add serial node</td><td><kbd>⌥ S</kbd></td></tr>
+    <tr><td>Add parallel node</td><td><kbd>⌥ P</kbd></td></tr>
+    <tr><td>Add layer node</td><td><kbd>⌥ L</kbd></td></tr>
+    <tr><td>Add outside node (inverted mask)</td><td><kbd>⌥ O</kbd></td></tr>
+    <tr><td>Disable current node</td><td><kbd>⌘ D</kbd></td></tr>
+    <tr><td>Bypass all grades (before/after)</td><td><kbd>⇧ D</kbd></td></tr>
+    <tr><td>Highlight qualifier selection</td><td><kbd>⇧ H</kbd></td></tr>
+    <tr><td>Show/hide Power Window outline</td><td><kbd>⇧ `</kbd></td></tr>
+    <tr><td>Grab still</td><td><kbd>⌥ ⌘ G</kbd> (or right-click viewer)</td></tr>
+    <tr><td>Next / previous clip</td><td><kbd>↓</kbd> / <kbd>↑</kbd></td></tr>
+    <tr><td>Reset current node's grade</td><td><kbd>⌘ Home</kbd></td></tr>
+    <tr class="sec-row"><td colspan="2">Audio</td></tr>
+    <tr><td>Clip volume up / down</td><td><kbd>⌘ ⌥ ↑</kbd> / <kbd>⌘ ⌥ ↓</kbd></td></tr>
+    <tr><td>Select audio only of a linked clip</td><td><kbd>⌥</kbd> + click</td></tr>
+    <tr><td>Add volume keyframe point</td><td><kbd>⌥</kbd> + click volume line</td></tr>
+  </table></div>
+</section>
+
+<!-- ================= SETTINGS VAULT ================= -->
+<section class="panel" id="settings">
+  <div class="panel-head"><h2>Settings Vault</h2><p>Every number and menu path in one place. Copy these exactly.</p></div>
+
+  <div class="recipe"><h4>⚙ Mac / Resolve preferences (once)</h4>
+    <div class="kv"><span>DaVinci Resolve → Preferences → System → General</span><b>✓ Use Mac display color profiles for viewers</b></div>
+    <div class="kv"><span>Preferences → System → Decode Options</span><b>✓ H.264/H.265 hardware decoding</b></div>
+    <div class="kv"><span>Preferences → User → Project Save and Load</span><b>✓ Live Save · ✓ Project Backups</b></div>
+  </div>
+
+  <div class="recipe"><h4>🎨 Project Settings → Color Management</h4>
+    <div class="kv"><span>Color science</span><b>DaVinci YRGB</b></div>
+    <div class="kv"><span>Timeline color space</span><b>Rec.709-A</b></div>
+    <div class="kv"><span>Output color space</span><b>Same as Timeline</b></div>
+    <div class="kv"><span>Make default</span><b>Presets → right-click → Save As User Default Config</b></div>
+  </div>
+
+  <div class="recipe"><h4>🎬 Project Settings → Master Settings (4K)</h4>
+    <div class="kv"><span>Timeline resolution</span><b>3840 × 2160 Ultra HD</b></div>
+    <div class="kv"><span>Timeline frame rate</span><b>25 (or 24 filmic) — set before importing</b></div>
+    <div class="kv"><span>Optimized media / render cache format</span><b>ProRes 422 Proxy</b></div>
+    <div class="kv"><span>If playback stutters</span><b>Playback → Render Cache → Smart</b></div>
+  </div>
+
+  <div class="recipe"><h4>📷 DJI Osmo Pocket 3 — shoot & grade</h4>
+    <div class="kv"><span>In-camera</span><b>4K · 10-bit · D-Log M · shutter ≈ 2× frame rate</b></div>
+    <div class="kv"><span>CST node — Input Color Space</span><b>DJI D-Gamut</b></div>
+    <div class="kv"><span>CST node — Input Gamma</span><b>DJI D-Log M</b></div>
+    <div class="kv"><span>CST node — Output</span><b>Rec.709 / Rec.709-A</b></div>
+    <div class="kv"><span>Tone & gamut mapping</span><b>DaVinci · Saturation Compression (defaults)</b></div>
+  </div>
+
+  <div class="recipe"><h4>📷 Canon R50 — shoot & grade</h4>
+    <div class="kv"><span>Reality check</span><b>No C-Log on the R50 — footage is normal Rec.709</b></div>
+    <div class="kv"><span>In-camera</span><b>Picture Style: Neutral · Sharpness & Contrast down · 4K 25p</b></div>
+    <div class="kv"><span>CST node</span><b>None needed — grade directly</b></div>
+    <div class="kv"><span>Advanced option</span><b>HDR PQ mode (10-bit HEVC) → CST in: Rec.2020 / ST2084, out: Rec.709-A</b></div>
+  </div>
+
+  <div class="recipe"><h4>🚀 Deliver — "FOM 4K Master"</h4>
+    <div class="kv"><span>Format / Codec</span><b>QuickTime · H.265 (H.264 fallback)</b></div>
+    <div class="kv"><span>Resolution / fps</span><b>3840 × 2160 · match timeline</b></div>
+    <div class="kv"><span>Bitrate</span><b>Restrict to 60,000 Kb/s (H.265) · 80,000 (H.264)</b></div>
+    <div class="kv"><span>Audio</span><b>AAC · 320 kb/s · target −14 LUFS</b></div>
+  </div>
+
+  <div class="recipe"><h4>🧪 Grade recipe — the 6-node chain</h4>
+    <div class="kv"><span>01 CST</span><b>Log → Rec.709-A (Pocket 3 only)</b></div>
+    <div class="kv"><span>02 White balance</span><b>Vectorscope centered · skin on the line</b></div>
+    <div class="kv"><span>03 Exposure</span><b>Waveform: blacks 2–10 · skin 50–70 · whites ≤ 95</b></div>
+    <div class="kv"><span>04 Saturation</span><b>HSV trick: channels 1+3 off · push Gamma, then Gain</b></div>
+    <div class="kv"><span>05 Curves</span><b>Gentle S-curve · Hue vs Hue tweaks</b></div>
+    <div class="kv"><span>06 LUT</span><b>Rec709 Kodak 2383 D65 · Key Output ≈ 0.2</b></div>
+  </div>
+
+  <div class="lesson"><h3>💡 Lighting cheat-sheet <span class="tagz notes">From your notes</span></h3>
+    <ul>
+      <li><b>Key light:</b> soft, ~45° to the subject's side. Soft = big surface area — softbox, or bounce off a reflector/wall.</li>
+      <li><b>Hair light:</b> behind the subject at ~45°, aimed at head/shoulders — draws an outline that separates them from the background (your whiteboard sketch: window/lamp as fill, hair light behind).</li>
+      <li><b>Practical fill:</b> a lamp or window opposite the key stops shadows going pure black.</li>
+      <li>Camera-side rule: expose for the face, let the background fall where it falls — you now know how to lift/darken it with an Outside node anyway.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= GLOSSARY ================= -->
+<section class="panel" id="glossary">
+  <div class="panel-head"><h2>Glossary</h2><p>Plain-English definitions for every term in this course.</p></div>
+  <input class="search" id="glSearch" type="text" placeholder="Search terms…">
+  <div id="glList">
+  <div class="gloss"><b>Log footage</b><p>A flat, grey-looking recording profile (D-Log M, S-Log3…) that squeezes maximum brightness/color range into the file, giving you far more room to grade. Needs conversion (CST or LUT) to look normal.</p></div>
+  <div class="gloss"><b>CST (Color Space Transform)</b><p>The effect that mathematically converts footage from one color space/gamma (e.g. DJI D-Log M) to another (Rec.709-A). Cleaner and more flexible than a conversion LUT.</p></div>
+  <div class="gloss"><b>Rec.709</b><p>The standard color space for HD/UHD web and TV video. Your delivery target for basically everything.</p></div>
+  <div class="gloss"><b>Rec.709-A</b><p>Rec.709 with Apple's 1.96 gamma tag, so QuickTime and Mac apps display it identically to Resolve's viewer. The fix for "my export looks washed out on Mac".</p></div>
+  <div class="gloss"><b>Gamma</b><p>The curve mapping recorded brightness to displayed brightness. Mismatch = image looks too flat or too contrasty.</p></div>
+  <div class="gloss"><b>Node</b><p>One step in a processing chain. On the Color page each node holds one job (WB, exposure…) so adjustments stay separate and reorderable.</p></div>
+  <div class="gloss"><b>Serial / Parallel / Layer node</b><p>Serial = steps in a row, each feeding the next. Parallel = branches processed from the same source and merged. Layer = like parallel but later branches sit on top (compositing).</p></div>
+  <div class="gloss"><b>Outside node</b><p>A node auto-created with the inverse of the previous node's mask — grade the background of whatever you just isolated.</p></div>
+  <div class="gloss"><b>Lift / Gamma / Gain / Offset</b><p>The four primary wheels: shadows, midtones, highlights, everything. Each wheel's ring shifts color; its dial shifts brightness.</p></div>
+  <div class="gloss"><b>Pivot</b><p>The brightness point contrast expands around. Low pivot protects shadows, high protects highlights.</p></div>
+  <div class="gloss"><b>Waveform</b><p>Scope graphing brightness 0–100 across the frame. Your exposure meter.</p></div>
+  <div class="gloss"><b>Vectorscope</b><p>Scope showing color direction and intensity as a blob; center = neutral. Includes a skin-tone line.</p></div>
+  <div class="gloss"><b>RGB Parade</b><p>Waveform split into red, green, blue side-by-side — the fastest white-balance check.</p></div>
+  <div class="gloss"><b>Qualifier</b><p>Selecting pixels by their color/brightness (HSL keying) to mask, e.g., only the sky or only skin.</p></div>
+  <div class="gloss"><b>Power Window</b><p>A drawn shape (circle, polygon, freehand curve) that limits a node's grade to part of the frame. Trackable.</p></div>
+  <div class="gloss"><b>Matte</b><p>The black-and-white selection map a qualifier or window produces — white is affected, black isn't.</p></div>
+  <div class="gloss"><b>Rotoscoping</b><p>Manually animating a mask's shape frame-by-frame (or every few frames) to follow a moving subject.</p></div>
+  <div class="gloss"><b>Tracking</b><p>Resolve analysing motion so a window/text automatically follows an object through the shot.</p></div>
+  <div class="gloss"><b>Alpha channel</b><p>A clip's transparency information. Feeding a mask to the Alpha Output makes the unselected area see-through.</p></div>
+  <div class="gloss"><b>LUT (Look-Up Table)</b><p>A saved color transformation file. Technical LUTs convert (log→709); creative LUTs add a look (Kodak 2383).</p></div>
+  <div class="gloss"><b>Kodak 2383</b><p>A print-film emulation LUT modelled on the stock most cinema releases were printed on. Teal-ish shadows, warm highlights, soft rolloff.</p></div>
+  <div class="gloss"><b>Key Output Gain</b><p>The strength dial of a node's effect. 0.2 = blend the node (e.g. a LUT) at 20%.</p></div>
+  <div class="gloss"><b>PowerGrade</b><p>A saved grade (still + full node tree) in a special Gallery album available across all projects.</p></div>
+  <div class="gloss"><b>S-curve</b><p>A curves shape lowering shadows and lifting highlights slightly — the classic filmic contrast move.</p></div>
+  <div class="gloss"><b>J-cut / L-cut</b><p>J: next scene's audio starts before its picture. L: previous audio continues over the new picture. The glue of professional edits.</p></div>
+  <div class="gloss"><b>Ripple edit / delete</b><p>Any edit that automatically closes the gap it creates, shifting everything after it.</p></div>
+  <div class="gloss"><b>Compound clip</b><p>Several clips grouped into one timeline block — editable inside, treatable as one unit outside (your reverb-tail trick relies on this).</p></div>
+  <div class="gloss"><b>Keyframe</b><p>A recorded value at a moment in time. Two keyframes with different values = animation between them.</p></div>
+  <div class="gloss"><b>Ease in / out</b><p>Curved keyframe interpolation so motion accelerates/decelerates naturally instead of moving robotically.</p></div>
+  <div class="gloss"><b>Optical Flow</b><p>Retime engine that generates in-between frames for smooth slow motion.</p></div>
+  <div class="gloss"><b>Proxy / Optimized media</b><p>Lightweight copies of your footage Resolve edits with (while exporting from the originals) so 4K playback stays smooth on a laptop.</p></div>
+  <div class="gloss"><b>LUFS</b><p>A loudness standard. YouTube normalises to about −14 LUFS; mix to that and your levels survive upload.</p></div>
+  <div class="gloss"><b>Clipping</b><p>Audio above 0 dB or video pushed past 100 on the waveform — information destroyed, unrecoverable. Avoid at capture and export.</p></div>
+  </div>
+</section>
+
+</div><!-- /wrap -->
+
+<script>
+/* ---------------- data ---------------- */
+const MODULES=[
+  {id:'start',label:'Start',count:6},
+  {id:'edit',label:'Edit',count:7},
+  {id:'color',label:'Color',count:9},
+  {id:'mask',label:'Masking',count:8},
+  {id:'fusion',label:'Fusion',count:12},
+  {id:'audio',label:'Audio',count:6},
+  {id:'deliver',label:'Deliver',count:5}
+];
+let progress={};
+
+/* ---------------- storage ---------------- */
+async function loadProgress(){
+  try{
+    const r=await window.storage.get('dvr-progress');
+    if(r&&r.value)progress=JSON.parse(r.value);
+  }catch(e){progress=progress||{};}
+}
+async function saveProgress(){
+  try{await window.storage.set('dvr-progress',JSON.stringify(progress));}catch(e){}
+}
+
+/* ---------------- tabs ---------------- */
+function showPanel(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.panel===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('tabs').addEventListener('click',e=>{
+  const t=e.target.closest('.tab');if(t)showPanel(t.dataset.panel);
+});
+document.querySelectorAll('[data-jump]').forEach(el=>el.addEventListener('click',()=>showPanel(el.dataset.jump)));
+
+/* ---------------- node graph dashboard ---------------- */
+function buildGraph(){
+  const row=document.getElementById('ngRow');row.innerHTML='';
+  MODULES.forEach((m,i)=>{
+    if(i>0){const l=document.createElement('div');l.className='ng-link';row.appendChild(l);}
+    const n=document.createElement('div');n.className='ng-node';
+    n.innerHTML='<div class="ng-ring" id="ring-'+m.id+'"><span id="ringpct-'+m.id+'">0%</span></div><div class="ng-label">'+m.label+'</div>';
+    n.addEventListener('click',()=>showPanel(m.id));
+    row.appendChild(n);
+  });
+}
+
+/* ---------------- progress UI ---------------- */
+function refresh(){
+  let total=0,done=0;
+  MODULES.forEach(m=>{
+    let d=0;
+    for(let i=1;i<=m.count;i++){if(progress[m.id+'-'+i])d++;}
+    total+=m.count;done+=d;
+    const pct=Math.round(d/m.count*100);
+    const ring=document.getElementById('ring-'+m.id);
+    if(ring)ring.style.background='conic-gradient(var(--accent-on-dark) '+pct+'%, #45464a 0)';
+    const rp=document.getElementById('ringpct-'+m.id);if(rp)rp.textContent=pct+'%';
+    const mini=document.getElementById('m-'+m.id);if(mini)mini.textContent=d+'/'+m.count;
+  });
+  const opct=Math.round(done/total*100);
+  document.getElementById('overallPct').textContent=opct+'%';
+  document.getElementById('overallBar').style.width=opct+'%';
+}
+
+/* ---------------- checkboxes ---------------- */
+document.querySelectorAll('.done input').forEach(cb=>{
+  cb.addEventListener('change',()=>{
+    progress[cb.dataset.id]=cb.checked?1:0;
+    if(!cb.checked)delete progress[cb.dataset.id];
+    cb.closest('.lesson').classList.toggle('done-card',cb.checked);
+    refresh();saveProgress();
+  });
+});
+
+/* ---------------- search ---------------- */
+function hookSearch(inputId,rowSel){
+  const inp=document.getElementById(inputId);if(!inp)return;
+  inp.addEventListener('input',()=>{
+    const q=inp.value.toLowerCase();
+    document.querySelectorAll(rowSel).forEach(r=>{
+      if(r.classList.contains('sec-row')){r.style.display=q?'none':'';return;}
+      r.style.display=r.textContent.toLowerCase().includes(q)?'':'none';
+    });
+  });
+}
+hookSearch('scSearch','#scTable tr:not(:first-child)');
+hookSearch('glSearch','#glList .gloss');
+
+/* ---------------- init ---------------- */
+buildGraph();
+(async()=>{
+  await loadProgress();
+  document.querySelectorAll('.done input').forEach(cb=>{
+    if(progress[cb.dataset.id]){cb.checked=true;cb.closest('.lesson').classList.add('done-card');}
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
