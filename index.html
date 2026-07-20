@@ -126,6 +126,21 @@ td:first-child{font-weight:700;}
 }
 button,.done,.go{-webkit-tap-highlight-color:transparent;}
 .tab,.done{touch-action:manipulation;}
+
+/* ---------- diagrams & theory ---------- */
+.diagram{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0 4px;}
+.diagram svg{display:block;width:100%;height:auto;}
+.dg-cap{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:6px;}
+.wheelbox{text-align:center;margin:16px 0 6px;}
+.wheel{width:min(230px,64vw);height:min(230px,64vw);border-radius:50%;margin:0 auto;position:relative;background:conic-gradient(#e02020,#e07a20,#e0c020,#a0d020,#20c020,#20c0a0,#20b8e0,#2060e0,#5020e0,#a020e0,#e020c0,#e02060,#e02020);box-shadow:inset 0 0 0 6px var(--bg-pill),inset 0 0 0 7px var(--line);}
+.wheel .dot{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;border:3px solid var(--bg-dark);box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .4s ease,opacity .3s;opacity:0;}
+.wheel .dot.on{opacity:1;}
+.schemebtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:14px;}
+.schemebtn{background:var(--bg-pill);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink);}
+.schemebtn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.scheme-desc{font-size:13px;color:var(--ink-soft);margin-top:10px;min-height:38px;max-width:420px;margin-left:auto;margin-right:auto;}
+.kelvin{height:26px;border-radius:999px;background:linear-gradient(90deg,#ff7b00,#ffb46b,#ffd9a0,#fff4e0,#ffffff,#e6eeff,#c3d7ff,#9cc0ff);margin:14px 0 4px;border:1px solid var(--line);}
+.kelvin-ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-soft);font-weight:700;}
 </style>
 </head>
 <body>
@@ -150,6 +165,9 @@ button,.done,.go{-webkit-tap-highlight-color:transparent;}
   <button class="tab" data-panel="fusion">Fusion<span class="mini" id="m-fusion"></span></button>
   <button class="tab" data-panel="audio">Audio<span class="mini" id="m-audio"></span></button>
   <button class="tab" data-panel="deliver">Deliver<span class="mini" id="m-deliver"></span></button>
+  <button class="tab" data-panel="theory">Color Theory<span class="mini" id="m-theory"></span></button>
+  <button class="tab" data-panel="camera">Canon R50<span class="mini" id="m-camera"></span></button>
+  <button class="tab" data-panel="light">Lighting<span class="mini" id="m-light"></span></button>
   <button class="tab" data-panel="shortcuts">Shortcuts</button>
   <button class="tab" data-panel="settings">Settings Vault</button>
   <button class="tab" data-panel="glossary">Glossary</button>
@@ -158,8 +176,10 @@ button,.done,.go{-webkit-tap-highlight-color:transparent;}
 <!-- ================= DASHBOARD ================= -->
 <section class="panel active" id="dash">
   <div class="nodegraph">
-    <div class="ng-title">Your learning node tree — tap a node to jump in</div>
+    <div class="ng-title">Resolve path — tap a node to jump in</div>
     <div class="ng-row" id="ngRow"></div>
+    <div class="ng-title" style="margin-top:22px">Foundations</div>
+    <div class="ng-row" id="ngRow2" style="min-width:340px;max-width:420px"></div>
   </div>
   <div class="dash-grid">
     <div class="dash-card"><h4>🎬 The path</h4><p>Work left to right, like a node tree: Start → Edit → Color → Masking → Fusion → Audio → Deliver. Tick "Mark as learned" on each lesson and your progress saves automatically.</p></div>
@@ -808,6 +828,364 @@ button,.done,.go{-webkit-tap-highlight-color:transparent;}
   </div>
 </section>
 
+<!-- ================= COLOR THEORY ================= -->
+<section class="panel" id="theory">
+  <div class="panel-head"><h2>Color Theory</h2><p>The "why" behind every grade. Learn this and the Color page stops being knobs and becomes decisions.</p></div>
+
+  <div class="lesson"><h3><span class="num">1</span>The color wheel</h3>
+    <ol>
+      <li>Every color = a position on the wheel (its <b>hue</b>, measured 0–360°).</li>
+      <li><b>Primaries (light/RGB):</b> Red, Green, Blue — the wheel your camera, screen and Resolve use.</li>
+      <li><b>Secondaries:</b> mixing two primaries of light — Red+Green = Yellow, Green+Blue = Cyan, Blue+Red = Magenta.</li>
+      <li><b>Tertiaries:</b> the in-betweens (orange, teal, violet…).</li>
+      <li>Heads-up: the <b>painter's wheel (RYB)</b> you learned at school puts green opposite red. Video works on the <b>RGB wheel</b>, where <b>cyan</b> is opposite red — that's why Resolve's Hue vs Hue curve and vectorscope are laid out the way they are.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="theory-1"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">2</span>Color schemes (tap to see them)</h3>
+    <ol>
+      <li><b>Complementary</b> — two hues opposite each other. Maximum contrast and energy; this is teal &amp; orange.</li>
+      <li><b>Analogous</b> — neighbours on the wheel. Harmonious, calm, natural (sunset = red/orange/yellow).</li>
+      <li><b>Triadic</b> — three hues evenly spaced. Vibrant but balanced; let one dominate, two accent.</li>
+      <li><b>Split-complementary</b> — one hue + the two neighbours of its complement. Contrast without the harshness.</li>
+      <li>Play with the wheel below — the dots show each scheme:</li>
+    </ol><div class="wheelbox">
+  <div class="wheel" id="wheel"><div class="dot" id="wd0"></div><div class="dot" id="wd1"></div><div class="dot" id="wd2"></div></div>
+  <div class="schemebtns" id="schemeBtns">
+    <button class="schemebtn active" data-s="comp">Complementary</button>
+    <button class="schemebtn" data-s="analog">Analogous</button>
+    <button class="schemebtn" data-s="triad">Triadic</button>
+    <button class="schemebtn" data-s="split">Split-comp</button>
+  </div>
+  <div class="scheme-desc" id="schemeDesc"></div>
+</div>
+    <label class="done"><input type="checkbox" data-id="theory-2"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">3</span>Color mixing — additive vs subtractive</h3>
+    <ol>
+      <li><b>Additive (light):</b> screens and cameras ADD red, green and blue light. All three at full = white. None = black. This is the RGB in "RGB waveform".</li>
+      <li><b>Subtractive (pigment):</b> paint and print ABSORB light — mixing cyan, magenta and yellow ink heads toward black. That's why paint mixing behaved differently at school.</li>
+      <li>Practical grading takeaway: on the wheels, pushing a color's <i>opposite</i> REMOVES that color. Image too blue? You can add yellow — or think "reduce blue". Same move.</li>
+      <li>The Lift/Gamma/Gain color rings are literally RGB mixers per brightness range — tint shadows toward teal, highlights toward orange, and you've mixed a complementary grade.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="theory-3"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">4</span>Hue, Saturation, Value (HSV)</h3>
+    <ol>
+      <li>Any color can be described three ways: <b>Hue</b> = which color (wheel position) · <b>Saturation</b> = how pure/intense · <b>Value</b> = how bright.</li>
+      <li>This is exactly the HSV color space from your saturation trick (Color module, lesson 5) — you disabled Hue (ch 1) and Value (ch 3) to sculpt only Saturation.</li>
+      <li>Golden rule of tasteful grades: <b>saturation and brightness trade off</b>. Rich cinematic color = moderate saturation with controlled value, never max saturation.</li>
+      <li>Shadows in real film hold LESS saturation — that's why the Lum vs Sat curve (pull down the left side) instantly looks filmic.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="theory-4"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">5</span>The Kelvin scale & white balance</h3>
+    <ol>
+      <li>Light sources have a color temperature in Kelvin — warm/orange at the low end, cool/blue at the top:</li>
+    </ol><div class="kelvin"></div><div class="kelvin-ticks"><span>1,900K<br>candle</span><span>3,200K<br>tungsten</span><span>4,300K<br>golden hr</span><span>5,600K<br>daylight</span><span>6,500K<br>overcast</span><span>8,000K<br>shade</span><span>10,000K<br>blue sky</span></div>
+    <ol start="2">
+      <li>Counter-intuitive but crucial: <b>higher Kelvin = bluer</b>, lower = more orange.</li>
+      <li>White balancing = telling the camera (or Resolve's Temp slider) what Kelvin the light was, so white renders white.</li>
+      <li>Creative use: white balance is a choice, not just a correction — set WB slightly warmer than the light for cosy golden tones, cooler for clinical/moody.</li>
+      <li>On the R50: set WB manually (K mode) when filming, so clips match each other — auto WB drifts mid-shot and is painful to fix.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="theory-5"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">6</span>Color spaces, Rec.709 & bit depth</h3>
+    <ol>
+      <li>A <b>color space</b> = the range (gamut) of colors a system can show + the gamma curve it uses. Think of it as the size of the crayon box.</li>
+      <li><b>Rec.709</b> — the standard box for HD/UHD web &amp; TV. Everything you deliver ends here. <b>sRGB</b> (computer graphics) shares the same gamut with a slightly different gamma.</li>
+      <li><b>Bigger boxes:</b> DCI-P3 (cinema, newer phones), Rec.2020 (HDR), DJI D-Gamut (what your Pocket 3 captures). Your CST node squeezes the big box into Rec.709 gracefully.</li>
+      <li><b>Bit depth:</b> 8-bit = 256 steps per channel, 10-bit = 1024. Your Pocket 3's 10-bit D-Log M survives heavy grading; 8-bit shows banding in skies when pushed. This is why you shoot 10-bit.</li>
+      <li>Full circle: this is why your project is Rec.709-A — the right box, tagged the way Macs read it.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="theory-6"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">7</span>Using theory in a grade</h3>
+    <ol>
+      <li><b>Why teal &amp; orange rules Hollywood:</b> skin is always orange-ish; its complement is teal. Push shadows teal, keep skin orange → subjects pop from every background, in every shot.</li>
+      <li><b>Genre palettes:</b> desaturated blue-greens = thriller/tech · warm analogous golds = nostalgia, romance · high-sat triadic = comedy, pop, kids · monochrome + one accent = drama, luxury.</li>
+      <li>Steal like a colorist: screenshot frames you love, open them next to your vectorscope thinking — "which scheme is this, and where does skin sit?"</li>
+      <li>Plan BEFORE the shoot: wardrobe, set and props on a scheme make the grade 10× easier — a subject in orange against a blue-hour sky is graded before you touch a node.</li>
+      <li>Restraint = taste. Pick ONE scheme per project and commit.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="theory-7"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+</section>
+
+<!-- ================= CANON R50 ================= -->
+<section class="panel" id="camera">
+  <div class="panel-head"><h2>Canon R50 Mastery</h2><p>Every dial, button, letter and setting — plus the exposure skills (ISO, shutter, aperture) that work on any camera, including your Pocket 3.</p></div>
+
+  <div class="lesson"><h3><span class="num">1</span>The mode dial, letter by letter</h3>
+    <ol>
+      <li><b>A+ (green icon)</b> — Scene Intelligent Auto. Camera decides everything. Fine for snapshots, useless for learning.</li>
+      <li><b>SCN</b> — Special Scene presets (portrait, sports, close-up…). The camera applying recipes you're about to learn yourself.</li>
+      <li><b>Creative filters</b> — in-camera effects. Skip; you have Resolve.</li>
+      <li><b>P (Program)</b> — camera picks shutter + aperture, you control ISO, WB, exposure comp. A safety net.</li>
+      <li><b>Tv (Time value)</b> — YOU set shutter speed, camera sets aperture. Canon-speak for "shutter priority". Use for motion control (sports, waterfalls).</li>
+      <li><b>Av (Aperture value)</b> — YOU set aperture, camera sets shutter. Use to control background blur. The most useful semi-auto mode.</li>
+      <li><b>M (Manual)</b> — you set everything. Your destination; video should live here.</li>
+      <li><b>Movie mode (camera icon)</b> — video. Inside it, set the shooting mode to Manual exposure in the menu.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="camera-1"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">2</span>Every button & control</h3>
+    <ol>
+      <li><b>Shutter button</b> — half-press = focus + meter, full press = shoot. Train the half-press.</li>
+      <li><b>Main dial</b> (behind the shutter) — changes the "active" setting: shutter in Tv/M, aperture in Av.</li>
+      <li><b>Red dot button</b> — starts/stops video from any mode.</li>
+      <li><b>ISO / d-pad shortcuts</b> — the rear 4-way pad's directions are shortcuts (icons printed on them) for drive mode, focus, flash and exposure compensation.</li>
+      <li><b>Q / SET (center)</b> — the Quick menu: a touch-driven grid of every important setting (ISO, WB, AF, Picture Style). You'll use this constantly.</li>
+      <li><b>MENU</b> — the full settings tree (red tabs = shooting, purple = AF, blue = playback, yellow = wrench/setup).</li>
+      <li><b>INFO</b> — cycles overlays: clean view → settings → histogram + level. Keep the histogram view on.</li>
+      <li><b>★ (star)</b> — AE Lock: locks exposure while you reframe.</li>
+      <li><b>Magnify / AF-point button</b> — punch in to check focus; in playback, zoom.</li>
+      <li><b>▶ / 🗑</b> — playback and delete.</li>
+      <li><b>Flash</b> — pops up manually; push it down and forget it exists (you'll light better than that little flash ever will).</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="camera-2"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">3</span>The exposure triangle</h3>
+    <ol>
+      <li>Exposure = how bright the image is, controlled by THREE settings that trade off against each other:</li>
+    </ol><div class="diagram"><svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2a2b2c" stroke-width="5" stroke-linejoin="round">
+<path d="M320 55 L95 330 L545 330 Z"/>
+<circle cx="320" cy="55" r="8" fill="#02367B" stroke="none"/><circle cx="95" cy="330" r="8" fill="#02367B" stroke="none"/><circle cx="545" cy="330" r="8" fill="#02367B" stroke="none"/>
+<text x="278" y="36" font-size="26" font-weight="800" fill="#2a2b2c" stroke="none">APERTURE</text>
+<text x="30" y="370" font-size="26" font-weight="800" fill="#2a2b2c" stroke="none">SHUTTER</text>
+<text x="500" y="370" font-size="26" font-weight="800" fill="#2a2b2c" stroke="none">ISO</text>
+<text x="118" y="168" font-size="16" font-weight="700" fill="#6f6f6d" stroke="none">controls depth</text>
+<text x="118" y="188" font-size="16" font-weight="700" fill="#6f6f6d" stroke="none">of field</text>
+<text x="428" y="168" font-size="16" font-weight="700" fill="#6f6f6d" stroke="none">controls</text>
+<text x="428" y="188" font-size="16" font-weight="700" fill="#6f6f6d" stroke="none">noise / grain</text>
+<text x="252" y="308" font-size="16" font-weight="700" fill="#6f6f6d" stroke="none">controls motion blur</text>
+<text x="248" y="222" font-size="20" font-weight="800" fill="#02367B" stroke="none">EXPOSURE</text>
+</svg><div class="dg-cap">The exposure triangle — change one corner and another must compensate to keep the same brightness.</div></div>
+    <ol start="2">
+      <li><b>Aperture</b> — how wide the lens opens (light in per moment + depth of field).</li>
+      <li><b>Shutter speed</b> — how long light hits the sensor (motion blur).</li>
+      <li><b>ISO</b> — how much the signal is amplified (noise).</li>
+      <li>Open one stop somewhere = close one stop elsewhere for the same brightness. Every "look" decision is choosing WHICH corner pays the price.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="camera-3"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">4</span>ISO — the amplifier</h3>
+    <ol>
+      <li>ISO doesn't capture more light — it <b>amplifies</b> what the sensor got. Amplification = noise.</li>
+      <li>R50 range: 100–32,000 (expandable 51,200). Reality on its APS-C sensor: <b>clean to 1600, usable to 6400, emergency past that</b>.</li>
+      <li>Rule: ISO is the LAST thing you raise, and the first thing you lower. Fix light or aperture first.</li>
+      <li>Quick targets — sunny outdoors: <b>100</b> · overcast/shade: <b>200–400</b> · bright indoors/window light: <b>800–1600</b> · dim indoors/evening: <b>3200–6400</b>.</li>
+      <li>For video: pick the lowest ISO that exposes correctly AFTER shutter (locked by the 180° rule) and aperture are set.</li>
+      <li>Noise lives in shadows — a slightly brighter exposure at ISO 1600 beats a dark one at ISO 800 brightened in Resolve.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="camera-4"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">5</span>Shutter speed — motion control</h3>
+    <ol>
+      <li>Written as fractions of a second: 1/50 is slower (more light, more motion blur) than 1/1000 (less light, frozen motion).</li>
+      <li><b>For video, the 180° rule:</b> shutter = 1 ÷ (2 × frame rate). 25fps → <b>1/50</b> · 50fps → <b>1/100</b>. This gives natural, cinematic motion blur. Lock it and leave it.</li>
+      <li><b>For photos, when to use what:</b></li>
+    </ol>
+    <div class="tbl-wrap"><table>
+      <tr><th>Shutter</th><th>Use it for</th></tr>
+      <tr><td>1/2000 – 1/4000</td><td>Birds in flight, splashing water frozen mid-air, fast sports in bright sun</td></tr>
+      <tr><td>1/1000</td><td>Sports, running kids/pets, action</td></tr>
+      <tr><td>1/250 – 1/500</td><td>Walking subjects, street photography, safe handheld with zoom</td></tr>
+      <tr><td>1/125</td><td>Portraits — the everyday default</td></tr>
+      <tr><td>1/60</td><td>Handheld limit at wide angles; static subjects</td></tr>
+      <tr><td>1/15 – 1/30</td><td>Panning shots (car sharp, background streaked) — track the subject as you shoot</td></tr>
+      <tr><td>1 – 5 sec</td><td>Silky waterfalls, light trails · tripod + ND filter required</td></tr>
+      <tr><td>15 – 30 sec</td><td>Stars, cityscapes at night · tripod, 2-sec timer</td></tr>
+    </table></div>
+    <div class="why"><b>Handheld rule of thumb:</b> minimum shutter ≈ 1/(focal length × 1.6) on the R50. At 45mm that's ~1/70 — round up to 1/125 to be safe (no in-body stabilisation on this camera).</div>
+    <label class="done"><input type="checkbox" data-id="camera-5"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">6</span>Aperture — depth & light</h3>
+    <ol>
+      <li>Aperture = the iris inside the lens, written as f-numbers. <b>Counter-intuitive: smaller number = bigger opening.</b> f/1.8 = wide open, f/16 = pinhole.</li>
+      <li>Wide open (low f) = more light + <b>shallow depth of field</b> — blurry background (bokeh), subject isolated.</li>
+      <li>Stopped down (high f) = less light + everything sharp front-to-back.</li>
+      <li>Quick targets — one person, creamy background: <b>lowest your lens allows</b> · two people: <b>f/4</b> · groups: <b>f/8</b> · landscapes: <b>f/8–f/11</b>. Past f/11 on APS-C, diffraction softens the image — avoid.</li>
+      <li>Your kit lens (RF-S 18–45mm) opens to <b>f/4.5 at 18mm, only f/6.3 at 45mm</b> — that's why backgrounds don't melt like on YouTube. The fix that transforms this camera: the <b>RF 50mm f/1.8</b> (≈ affordable, and on APS-C it frames like an 80mm portrait lens).</li>
+      <li>Depth of field also increases with distance and decreases with focal length — get close + zoom in + low f = maximum blur even on the kit lens.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="camera-6"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">7</span>Exposure cheat sheet — think in this order</h3>
+    <ol>
+      <li>Don't juggle three dials randomly. Decide in order:</li>
+    </ol>
+    <div class="recipe"><h4>🎥 Video (Movie mode, M)</h4>
+      <div class="kv"><span>1 · Frame rate</span><b>25p normal · 50p for slow-mo</b></div>
+      <div class="kv"><span>2 · Shutter (locked)</span><b>1/50 at 25p · 1/100 at 50p</b></div>
+      <div class="kv"><span>3 · Aperture</span><b>choose the look — low f for blur, f/5.6–8 for sharp scenes</b></div>
+      <div class="kv"><span>4 · ISO</span><b>lowest value that exposes correctly</b></div>
+      <div class="kv"><span>Too bright outside?</span><b>ND filter on the lens (you can't raise shutter — it ruins motion)</b></div>
+      <div class="kv"><span>Check</span><b>histogram not clipping right · skin ~50–70 on Resolve's waveform later</b></div>
+    </div>
+    <div class="recipe"><h4>📸 Photos (Av or M)</h4>
+      <div class="kv"><span>1 · Aperture</span><b>choose depth of field first (see lesson 6 targets)</b></div>
+      <div class="kv"><span>2 · Shutter</span><b>fast enough for the motion (lesson 5 table) &amp; handheld rule</b></div>
+      <div class="kv"><span>3 · ISO</span><b>whatever makes the meter read 0 — or Auto ISO with a max of 6400</b></div>
+      <div class="kv"><span>Sunny-16 sanity check</span><b>full sun ≈ f/16 · 1/100 · ISO 100</b></div>
+    </div>
+    <label class="done"><input type="checkbox" data-id="camera-7"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">8</span>Focus system — nail sharpness</h3>
+    <ol>
+      <li><b>One-Shot AF</b> — focuses once on half-press, locks. For still subjects.</li>
+      <li><b>Servo AF</b> — continuously refocuses while half-pressed. For anything moving. In video this is called <b>Movie Servo AF</b>.</li>
+      <li><b>AF areas:</b> Whole-area (camera picks — trust it with subject detection on), Zone, Flexible/Spot (you place a precise point — product shots, shooting through objects).</li>
+      <li>Turn ON <b>Subject detection: People + Eye detection</b> (purple AF menu tab). The R50's eye AF is genuinely excellent — it's the camera's superpower.</li>
+      <li>Touch the screen to choose a subject; touch-drag works while filming for smooth focus pulls.</li>
+      <li>Focus check habit: magnify button, punch to 10×, confirm the eye — especially at f/1.8 where the focus plane is millimetres.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="camera-8"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">9</span>White balance, Picture Styles & file formats</h3>
+    <ol>
+      <li><b>White balance:</b> Q menu → WB → pick <b>K</b> and dial the Kelvin (Color Theory lesson 5). Match your light: ~5600 daylight, ~3200 warm bulbs. Manual WB = consistent clips = easy grading.</li>
+      <li><b>Picture Style (video):</b> <b>Neutral</b>, then edit it — Sharpness 0–1, Contrast −2 — your maximum grading room without log (the R50 has no C-Log).</li>
+      <li><b>Photo formats:</b> <b>RAW</b> = the sensor's full data, white balance and exposure fixable later, needs editing · <b>JPEG</b> = processed + compressed, ready to share, little editing room · <b>HEIF</b> = modern 10-bit JPEG replacement (used in HDR PQ mode), better quality per MB but less compatible. Shoot <b>RAW+JPEG</b> while learning.</li>
+      <li><b>C-RAW</b> — compressed RAW, ~40% smaller, visually identical. Use it.</li>
+      <li><b>Video format:</b> MP4 H.264/H.265. The <b>HDR PQ</b> switch enables 10-bit HEVC — the "advanced option" in your Settings Vault, with the CST recipe already there.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="camera-9"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">10</span>R50 video settings — the full recipe</h3>
+    <ol>
+      <li>Mode dial → Movie. Menu (red tab) → <b>Shooting mode: Manual exposure</b>.</li>
+      <li><b>Movie rec quality:</b> 4K 25p (it's oversampled from 6K — genuinely sharp, no crop). 1080 50p for slow-mo. There's no 4K 50p on this body.</li>
+      <li><b>Movie Servo AF: On</b> · Subject detection: People · Eye AF: On.</li>
+      <li><b>Movie digital IS:</b> Off on a tripod/gimbal; On handheld (slight crop); avoid Enhanced (heavy crop).</li>
+      <li>Shutter 1/50 · aperture for the look · ISO to expose · WB in K.</li>
+      <li>Audio: external mic in the 3.5mm jack whenever voice matters; set level manually to peak around −12 dB.</li>
+      <li>Save it all: yellow wrench menu → <b>Custom shooting mode (C mode)</b>... note the R50 doesn't have a C position — instead just leave Movie mode configured; it remembers.</li>
+      <li>Now every clip drops into your Resolve pipeline: no CST needed, straight to WB → exposure → grade.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="camera-10"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+</section>
+
+<!-- ================= LIGHTING ================= -->
+<section class="panel" id="light">
+  <div class="panel-head"><h2>Lighting</h2><p>Light is the actual subject of every shot. Physics first, then setups, then gear that earns its money.</p></div>
+
+  <div class="lesson"><h3><span class="num">1</span>Hard vs soft light — the one rule</h3>
+    <ol>
+      <li>Soft light = gentle shadow edges, flattering skin. Hard light = crisp shadows, drama.</li>
+      <li>The entire secret: <b>the bigger the light source is relative to the subject, the softer the light.</b></li>
+      <li>Two ways to get "bigger": physically larger (softbox, bounced wall, big window) or <b>closer</b> — moving a small light closer makes it softer AND brighter.</li>
+      <li>The sun is huge but far = tiny in the sky = hard light. Clouds turn the whole sky into the source = giant = soft. You're doing the same thing with a softbox.</li>
+      <li>Hard light isn't wrong — it's a choice: film noir, product edges, gritty portraits. Just choose it on purpose.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="light-1"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">2</span>The three-point setup <span class="tagz notes">From your sketch</span></h3>
+    <ol>
+      <li><b>Key light</b> — the main source, ~45° to the side and slightly above eye line. Creates shape (one cheek brighter).</li>
+      <li><b>Fill</b> — softer light (or a reflector, window, lamp) opposite the key, lifting shadows so they don't go black. Fill weaker than key = mood; near-equal = clean corporate look.</li>
+      <li><b>Hair/back light</b> — behind the subject at ~45°, skimming head and shoulders. Draws a rim of light that separates them from the background — the "expensive" look.</li>
+      <li>Your sketch, exactly this:</li>
+    </ol><div class="diagram"><svg viewBox="0 0 640 430" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2a2b2c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="55" y="90" width="80" height="110" rx="4"/><line x1="95" y1="90" x2="95" y2="200"/><line x1="55" y1="145" x2="135" y2="145"/>
+<text x="55" y="70" font-size="22" font-weight="800" fill="#2a2b2c" stroke="none">WINDOW</text>
+<g transform="rotate(35 300 150)"><rect x="255" y="105" width="90" height="60" rx="18"/><line x1="272" y1="115" x2="272" y2="155"/><line x1="292" y1="112" x2="292" y2="158"/><line x1="312" y1="112" x2="312" y2="158"/><line x1="330" y1="115" x2="330" y2="155"/></g>
+<line x1="238" y1="238" x2="372" y2="122" stroke-width="5"/><line x1="228" y1="228" x2="250" y2="250"/>
+<g stroke="#02367B" stroke-width="4" stroke-dasharray="14 12"><line x1="330" y1="200" x2="352" y2="252"/><line x1="358" y1="192" x2="374" y2="248"/><line x1="386" y1="186" x2="394" y2="242"/></g>
+<text x="235" y="255" font-size="16" font-weight="800" fill="#02367B" stroke="none">KEY LIGHT (45°)</text>
+<rect x="452" y="52" width="58" height="52" rx="6"/><path d="M470 104 L492 104 L481 128 Z"/>
+<text x="430" y="36" font-size="22" font-weight="800" fill="#2a2b2c" stroke="none">CAMERA</text>
+<circle cx="420" cy="290" r="34"/>
+<path d="M420 400 L420 336 M408 350 L420 336 L432 350" stroke-width="4"/>
+<text x="360" y="425" font-size="22" font-weight="800" fill="#2a2b2c" stroke="none">SUBJECT</text>
+<g stroke="#02367B"><line x1="548" y1="300" x2="472" y2="262"/><line x1="556" y1="318" x2="478" y2="284"/></g>
+<circle cx="566" cy="330" r="9" stroke="#02367B"/>
+<text x="520" y="368" font-size="20" font-weight="800" fill="#02367B" stroke="none">HAIR LIGHT</text>
+<path d="M150 300 l34 0 l-6 -34 l-22 0 Z"/><line x1="167" y1="300" x2="167" y2="330"/><line x1="152" y1="330" x2="182" y2="330"/><line x1="160" y1="272" x2="160" y2="292" stroke-width="2.5"/><line x1="167" y1="270" x2="167" y2="292" stroke-width="2.5"/><line x1="174" y1="272" x2="174" y2="292" stroke-width="2.5"/>
+<text x="132" y="366" font-size="20" font-weight="800" fill="#2a2b2c" stroke="none">LAMP (fill)</text>
+</svg><div class="dg-cap">Your setup sketch, redrawn — key at 45°, hair light behind at 45°, window &amp; lamp as fill.</div></div>
+    <div class="why"><b>Judge it on the waveform later:</b> key side of the face ~60–70, fill side ~35–50, rim highlights up near 80. You now own both sides — set AND grade.</div>
+    <label class="done"><input type="checkbox" data-id="light-2"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">3</span>The inverse square law</h3>
+    <ol>
+      <li>Light doesn't fade evenly — it collapses with distance:</li>
+    </ol><div class="diagram"><svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#2a2b2c" stroke-width="4" stroke-linecap="round">
+<circle cx="70" cy="120" r="22" fill="#02367B" stroke="none"/>
+<g stroke="#02367B" stroke-width="3"><line x1="70" y1="80" x2="70" y2="62"/><line x1="70" y1="160" x2="70" y2="178"/><line x1="40" y1="95" x2="26" y2="83"/><line x1="40" y1="145" x2="26" y2="157"/></g>
+<path d="M180 60 A95 95 0 0 1 180 180" stroke-width="5"/>
+<path d="M340 20 A180 180 0 0 1 340 220" stroke-width="4" opacity="0.65"/>
+<path d="M560 -10 A270 270 0 0 1 560 250" stroke-width="3" opacity="0.4"/>
+<text x="158" y="215" font-size="20" font-weight="800" fill="#2a2b2c" stroke="none">1m</text>
+<text x="318" y="215" font-size="20" font-weight="800" fill="#2a2b2c" stroke="none">2m</text>
+<text x="538" y="215" font-size="20" font-weight="800" fill="#2a2b2c" stroke="none">3m</text>
+<text x="140" y="45" font-size="22" font-weight="800" fill="#02367B" stroke="none">100%</text>
+<text x="308" y="45" font-size="22" font-weight="800" fill="#02367B" stroke="none" opacity="0.75">25%</text>
+<text x="528" y="45" font-size="22" font-weight="800" fill="#02367B" stroke="none" opacity="0.5">11%</text>
+</svg><div class="dg-cap">Inverse square law — double the distance, the light drops to a quarter (2× → ¼, 3× → ⅑).</div></div>
+    <ol start="2">
+      <li><b>Double the distance = quarter the light</b> (2 stops darker). Triple = one ninth.</li>
+      <li><b>Use it for drama:</b> light CLOSE to the subject → background falls off into darkness fast → moody isolation.</li>
+      <li><b>Use it for evenness:</b> light FAR from the scene → everything sits in the "flat" end of the curve → group shots lit evenly.</li>
+      <li>Subject drifting 30cm when the light is 1m away = a visible exposure change. Light at 4m away = nobody notices. Block your talent accordingly.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="light-3"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">4</span>Color temperature on set</h3>
+    <ol>
+      <li>Mixing temperatures = one part of the frame orange, another blue (window daylight ~5600K + room bulbs ~3200K). Sometimes beautiful, usually accidental-looking.</li>
+      <li>Fix A — match: set your LED to the window's temp (or gel it) and white balance to that.</li>
+      <li>Fix B — exclude: curtains closed, one temperature, done.</li>
+      <li>Intentional mix = classic look: warm key on the face, cool blue rim/background = instant "cinematic night". You already know why it works — complementary colors (Color Theory lesson 2).</li>
+      <li>Bi-color LEDs dial 3200–5600K directly. Cheap fixed lights + gel sheets (CTO = orange, CTB = blue) do the same job.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="light-4"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">5</span>Equipment that matters (in order)</h3>
+    <ol>
+      <li><b>1 · 5-in-1 reflector (~R300)</b> — the best value in filmmaking: white bounce fill, silver punch, black "negative fill" to DEEPEN shadows, diffusion panel to soften sun.</li>
+      <li><b>2 · One COB LED (60–120W) + softbox</b> — a single honest key light beats four cheap panels. Bowens mount so modifiers swap.</li>
+      <li><b>3 · Light stand + sandbag</b> — unsexy until the day it saves the light AND the camera.</li>
+      <li><b>4 · A small practical</b> — cheap RGB tube/lamp IN the frame (desk lamp glow, colored accent) makes backgrounds look designed.</li>
+      <li><b>5 · Second light</b> — only now. Use it as hair light or background accent, not a second key.</li>
+      <li>Skip (for now): ring lights (flat + eye rings), 4-light kits of weak panels, anything RGB before you own a good white key.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="light-5"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+
+  <div class="lesson"><h3><span class="num">6</span>Recipes for FOM shoots</h3>
+    <ol>
+      <li><b>Zero-budget interview:</b> subject 45° to a big window (key) + white reflector on the dark side (fill) + any lamp behind on the background. That's literally your sketch.</li>
+      <li><b>One-light talking head:</b> COB + softbox 45° high as key · white wall or reflector fills · subject 1.5–2m OFF the background wall + inverse square = background falls a stop darker on its own.</li>
+      <li><b>Cinematic night:</b> warm dim key close (fast falloff) · cool practical or rim behind · expose for the face, let the room go dark — remember your waveform lesson: night SHOULD sit low.</li>
+      <li><b>Product on a table:</b> big soft source high behind the product (highlights the edges), white card in front bouncing fill — the standard "expensive product" formula.</li>
+      <li>Order of operations, always: <b>place lights → set camera exposure for the key → shoot</b>. Fix ratios with lights, not ISO.</li>
+    </ol>
+    <label class="done"><input type="checkbox" data-id="light-6"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Mark as learned</span></label>
+  </div>
+</section>
+
 <!-- ================= SHORTCUTS ================= -->
 <section class="panel" id="shortcuts">
   <div class="panel-head"><h2>Mac Shortcuts</h2><p>Everything worth memorising, searchable. Learn 3 per session. Customise any of them under DaVinci Resolve → Keyboard Customization (<kbd>⌘ ⌥ K</kbd>).</p></div>
@@ -973,6 +1351,30 @@ button,.done,.go{-webkit-tap-highlight-color:transparent;}
   <div class="gloss"><b>Proxy / Optimized media</b><p>Lightweight copies of your footage Resolve edits with (while exporting from the originals) so 4K playback stays smooth on a laptop.</p></div>
   <div class="gloss"><b>LUFS</b><p>A loudness standard. YouTube normalises to about −14 LUFS; mix to that and your levels survive upload.</p></div>
   <div class="gloss"><b>Clipping</b><p>Audio above 0 dB or video pushed past 100 on the waveform — information destroyed, unrecoverable. Avoid at capture and export.</p></div>
+  <div class="gloss"><b>Aperture / f-stop</b><p>The adjustable iris in a lens. Lower f-number = wider opening = more light + blurrier background.</p></div>
+  <div class="gloss"><b>Depth of field</b><p>How much of the scene, front-to-back, is in focus. Shallow = subject sharp, background blurred.</p></div>
+  <div class="gloss"><b>Bokeh</b><p>The aesthetic quality of the out-of-focus areas — the creamy circles behind a subject shot wide open.</p></div>
+  <div class="gloss"><b>ISO</b><p>Amplification of the sensor's signal. Higher = brighter but noisier. Raise it last.</p></div>
+  <div class="gloss"><b>Shutter speed</b><p>How long the sensor collects light per frame/photo. Slow = motion blur, fast = frozen motion.</p></div>
+  <div class="gloss"><b>Exposure triangle</b><p>Aperture + shutter + ISO — the three trade-offs that set brightness and the look of an image.</p></div>
+  <div class="gloss"><b>180° shutter rule</b><p>For video, shutter = 1 ÷ (2 × frame rate) — e.g. 1/50 at 25fps — for natural motion blur.</p></div>
+  <div class="gloss"><b>Sunny 16</b><p>Old-school exposure check: in full sun, f/16 · 1/ISO shutter · looks right (ISO 100 → 1/100).</p></div>
+  <div class="gloss"><b>Focal length</b><p>The lens's angle of view in mm. Low (18mm) = wide scene; high (50mm+) = zoomed, compressed, flattering for faces.</p></div>
+  <div class="gloss"><b>Crop factor / APS-C</b><p>The R50's sensor is smaller than "full frame", multiplying focal lengths by 1.6× — a 50mm frames like an 80mm.</p></div>
+  <div class="gloss"><b>Fisheye</b><p>An ultra-wide lens (or effect) that doesn't correct curvature — straight lines bow outward for a bubble-like 180° view.</p></div>
+  <div class="gloss"><b>ND filter</b><p>Sunglasses for the lens — cuts light without changing color, so you can keep 1/50 shutter and a wide aperture in daylight.</p></div>
+  <div class="gloss"><b>Metering</b><p>The camera measuring scene brightness to suggest exposure. The meter reads 0 when it thinks exposure is "correct".</p></div>
+  <div class="gloss"><b>Exposure compensation (EV)</b><p>Telling a semi-auto mode to aim brighter (+) or darker (−) than the meter's idea of correct.</p></div>
+  <div class="gloss"><b>RAW / C-RAW</b><p>Unprocessed sensor data (C-RAW = compressed). Maximum editing latitude — WB and big exposure fixes survive.</p></div>
+  <div class="gloss"><b>JPEG</b><p>Processed, compressed, ready-to-share photo format. Small files, little room for editing.</p></div>
+  <div class="gloss"><b>HEIF</b><p>Modern 10-bit successor to JPEG (Canon uses it in HDR PQ mode). Better quality per megabyte, less universal support.</p></div>
+  <div class="gloss"><b>Eye flow / leading lines</b><p>How composition steers the viewer's gaze — lines, brightness and color contrast pull eyes toward your subject; audit where YOUR eye lands first.</p></div>
+  <div class="gloss"><b>Complementary colors</b><p>Hues opposite on the wheel (orange ↔ teal). Maximum contrast; the backbone of most film grades.</p></div>
+  <div class="gloss"><b>Kelvin (K)</b><p>The color temperature of light — low = orange (candle 1900K), high = blue (shade 8000K+). Higher is bluer.</p></div>
+  <div class="gloss"><b>Inverse square law</b><p>Light intensity falls with distance squared: twice as far = a quarter of the light. Controls how fast backgrounds go dark.</p></div>
+  <div class="gloss"><b>Negative fill</b><p>Using something black to REMOVE bounce light from one side of a face, deepening shadows for shape and mood.</p></div>
+  <div class="gloss"><b>Practical light</b><p>A light source visible inside the frame (lamp, neon, candle) that motivates and decorates the scene's lighting.</p></div>
+  <div class="gloss"><b>Gel (CTO/CTB)</b><p>Colored sheet over a light. CTO warms daylight to tungsten; CTB cools tungsten to daylight — used for matching or effect.</p></div>
   </div>
 </section>
 
@@ -989,17 +1391,34 @@ const MODULES=[
   {id:'audio',label:'Audio',count:6},
   {id:'deliver',label:'Deliver',count:5}
 ];
+const FOUNDATIONS=[
+  {id:'theory',label:'Color Theory',count:7},
+  {id:'camera',label:'Canon R50',count:10},
+  {id:'light',label:'Lighting',count:6}
+];
+const ALL=MODULES.concat(FOUNDATIONS);
 let progress={};
 
 /* ---------------- storage ---------------- */
+/* Two storage layers: Claude's artifact storage when previewing inside Claude,
+   the browser's own storage when the file is opened/hosted anywhere else. */
 async function loadProgress(){
-  try{
-    const r=await window.storage.get('dvr-progress');
-    if(r&&r.value)progress=JSON.parse(r.value);
-  }catch(e){progress=progress||{};}
+  let v=null;
+  if(typeof window.storage!=='undefined'&&window.storage&&window.storage.get){
+    try{const r=await window.storage.get('dvr-progress');if(r&&r.value)v=r.value;}catch(e){}
+  }
+  if(v===null){
+    try{v=localStorage.getItem('dvr-progress');}catch(e){}
+  }
+  if(v){try{progress=JSON.parse(v);}catch(e){progress={};}}
 }
 async function saveProgress(){
-  try{await window.storage.set('dvr-progress',JSON.stringify(progress));}catch(e){}
+  const v=JSON.stringify(progress);
+  let saved=false;
+  if(typeof window.storage!=='undefined'&&window.storage&&window.storage.set){
+    try{await window.storage.set('dvr-progress',v);saved=true;}catch(e){}
+  }
+  try{localStorage.setItem('dvr-progress',v);}catch(e){}
 }
 
 /* ---------------- tabs ---------------- */
@@ -1014,9 +1433,9 @@ document.getElementById('tabs').addEventListener('click',e=>{
 document.querySelectorAll('[data-jump]').forEach(el=>el.addEventListener('click',()=>showPanel(el.dataset.jump)));
 
 /* ---------------- node graph dashboard ---------------- */
-function buildGraph(){
-  const row=document.getElementById('ngRow');row.innerHTML='';
-  MODULES.forEach((m,i)=>{
+function buildRow(rowId,mods){
+  const row=document.getElementById(rowId);row.innerHTML='';
+  mods.forEach((m,i)=>{
     if(i>0){const l=document.createElement('div');l.className='ng-link';row.appendChild(l);}
     const n=document.createElement('div');n.className='ng-node';
     n.innerHTML='<div class="ng-ring" id="ring-'+m.id+'"><span id="ringpct-'+m.id+'">0%</span></div><div class="ng-label">'+m.label+'</div>';
@@ -1024,11 +1443,12 @@ function buildGraph(){
     row.appendChild(n);
   });
 }
+function buildGraph(){buildRow('ngRow',MODULES);buildRow('ngRow2',FOUNDATIONS);}
 
 /* ---------------- progress UI ---------------- */
 function refresh(){
   let total=0,done=0;
-  MODULES.forEach(m=>{
+  ALL.forEach(m=>{
     let d=0;
     for(let i=1;i<=m.count;i++){if(progress[m.id+'-'+i])d++;}
     total+=m.count;done+=d;
@@ -1066,6 +1486,27 @@ function hookSearch(inputId,rowSel){
 }
 hookSearch('scSearch','#scTable tr:not(:first-child)');
 hookSearch('glSearch','#glList .gloss');
+
+/* ---------------- color wheel ---------------- */
+const SCHEMES={
+  comp:{a:[30,210],d:'Complementary — orange (30°) and teal (210°): opposite hues, maximum contrast. The teal & orange grade lives here.'},
+  analog:{a:[0,30,60],d:'Analogous — red, orange, yellow sit together: harmonious and natural, like a sunset or candlelight scene.'},
+  triad:{a:[30,150,270],d:'Triadic — three hues evenly spaced: vibrant but balanced. Let one lead and use the others as accents.'},
+  split:{a:[30,180,240],d:'Split-complementary — orange plus the two neighbours of teal: strong contrast, softer than a straight complement.'}
+};
+function setScheme(name){
+  const s=SCHEMES[name];if(!s)return;
+  const R=(document.getElementById('wheel').offsetWidth/2)-16;
+  for(let i=0;i<3;i++){
+    const d=document.getElementById('wd'+i);
+    if(s.a[i]!==undefined){d.classList.add('on');d.style.transform='rotate('+s.a[i]+'deg) translateY(-'+R+'px)';}
+    else d.classList.remove('on');
+  }
+  document.getElementById('schemeDesc').textContent=s.d;
+  document.querySelectorAll('.schemebtn').forEach(b=>b.classList.toggle('active',b.dataset.s===name));
+}
+const sb=document.getElementById('schemeBtns');
+if(sb){sb.addEventListener('click',e=>{const b=e.target.closest('.schemebtn');if(b)setScheme(b.dataset.s);});setTimeout(()=>setScheme('comp'),300);}
 
 /* ---------------- init ---------------- */
 buildGraph();
